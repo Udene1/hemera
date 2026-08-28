@@ -29,135 +29,228 @@
       <!-- MAIN APP VIEW CONTAINER -->
       <div class="app-body" id="appBody">
 
-        <!-- VIEW 1: HOME SCREEN (DEFAULT ACTIVE LANDING PAGE) -->
+        <!-- ========================================== -->
+        <!-- SCREEN 1: HOME SCREEN (SCREEN 3 IN MOCKUP) -->
+        <!-- ========================================== -->
         <div class="screen-view" id="view-home" style="display: block;">
-          <!-- Header: Welcome + Refer Badge + E-Plan -->
-          <header class="home-header">
+          <!-- Top Header -->
+          <header class="home-main-header">
             <div>
-              <h2 class="welcome-title">Welcome,<br/>Emeka!</h2>
+              <h2 class="welcome-heading">Welcome, <span class="bold-name">Suleiman</span> 👋</h2>
+              <p class="welcome-sub">What would you like to do today?</p>
             </div>
-            <div class="home-header-actions">
-              <button class="refer-badge" id="referBtn">
-                <i data-lucide="gift" class="refer-icon"></i>
-                <span>REFER</span>
+            <div class="header-right-actions">
+              <button class="notif-circle-btn" id="homeNotifBtn">
+                <i data-lucide="bell" class="bell-svg"></i>
+                <span class="red-dot"></span>
               </button>
-              <button class="e-plan-circle-btn" id="homeEPlanBtn">
-                <i data-lucide="zap" class="eplan-circle-icon"></i>
+              <button class="refer-blue-btn" id="homeReferBtn">
+                <i data-lucide="gift" class="gift-icon"></i>
+                <span>Refer</span>
               </button>
             </div>
           </header>
 
-          <!-- Blue "No Active Plan" Card with dashed border -->
-          <div class="plan-card-blue" id="homeNoActivePlan">
-            <div class="plan-card-inner">
-              <div class="plan-plus-icon">+</div>
-              <p class="plan-label">No active plan</p>
+          <!-- Big Blue Hero Banner: Great Meals Delivered Fast -->
+          <div class="home-hero-card" id="homeHeroBanner">
+            <div class="hero-left-content">
+              <span class="pill-tag-red">Delicious. Reliable. Fast.</span>
+              <h1 class="hero-main-title">Great Meals,<br/>Delivered Fast</h1>
+              <p class="hero-main-desc">Your favorite meals,<br/>delivered to your door.</p>
+              <button class="order-echop-pill-btn" id="heroOrderEChopBtn">
+                <span>Order E-Chop</span>
+                <i data-lucide="arrow-right" class="arrow-sm"></i>
+              </button>
+            </div>
+            <div class="hero-right-image">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Jollof & Chicken" class="hero-dish-img" />
             </div>
           </div>
 
-          <!-- Active Plan Card (hidden by default, shown after E-Plan activation) -->
-          <div class="plan-card-active" id="homeActivePlan" style="display: none;">
-            <div class="plan-card-active-inner">
-              <div class="plan-active-icon"><i data-lucide="zap"></i></div>
-              <div>
-                <h4 class="plan-active-title">E-Plan Active</h4>
-                <p class="plan-active-sub">Locked: <span id="homePlanRemaining">₦25,000</span></p>
+          <!-- Horizontal Slidable Promo Cards -->
+          <div class="promo-slider-container" id="promoSlider">
+            <div class="promo-slider-track" id="promoTrack">
+              <!-- Promo Card 1: E-Chop -->
+              <div class="promo-mini-card echop-mini" id="promoEChopCard">
+                <div class="promo-mini-content">
+                  <span class="promo-tag-red">E-Chop</span>
+                  <h4 class="promo-mini-title">Special Offers</h4>
+                  <p class="promo-mini-sub">Up to 20% off</p>
+                  <button class="promo-arrow-circle red-circle">
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+                <div class="promo-mini-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=80" alt="Special Dish" />
+                </div>
+              </div>
+
+              <!-- Promo Card 2: E-Wash -->
+              <div class="promo-mini-card ewash-mini" id="promoEWashCard">
+                <div class="promo-mini-content">
+                  <span class="promo-tag-blue">E-Wash</span>
+                  <h4 class="promo-mini-title">Fresh & Clean</h4>
+                  <p class="promo-mini-sub">20% off this week</p>
+                  <button class="promo-arrow-circle blue-circle">
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+                <div class="promo-mini-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=300&q=80" alt="Fresh Laundry" />
+                </div>
+              </div>
+
+              <!-- Promo Card 3: Refer & Earn -->
+              <div class="promo-mini-card refer-mini" id="promoReferCard">
+                <div class="promo-mini-content">
+                  <span class="promo-tag-green">Refer & Earn</span>
+                  <h4 class="promo-mini-title">Invite & get</h4>
+                  <p class="promo-mini-sub">amazing rewards</p>
+                  <button class="promo-arrow-circle green-circle">
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+                <div class="promo-mini-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=300&q=80" alt="Gift Box" />
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Swipeable Action Carousel -->
-          <div class="carousel-container" id="homeCarousel">
-            <div class="carousel-track" id="carouselTrack">
-              <!-- Slide 1: Request Pickup -->
-              <div class="carousel-slide">
-                <button class="carousel-action-btn red-action" id="carouselRequestPickup">
-                  Request Pickup
-                </button>
-              </div>
-              <!-- Slide 2: E-Chop -->
-              <div class="carousel-slide">
-                <button class="carousel-action-btn red-action" id="carouselEChop">
-                  E-Chop
-                </button>
-              </div>
-              <!-- Slide 3: E-Plan -->
-              <div class="carousel-slide">
-                <button class="carousel-action-btn blue-action" id="carouselEPlan">
-                  E-Plan
-                </button>
-              </div>
-              <!-- Slide 4: Wallet -->
-              <div class="carousel-slide">
-                <button class="carousel-action-btn green-action" id="carouselWallet">
-                  Fund Wallet
-                </button>
-              </div>
-            </div>
+          <!-- Promo Slider Dots -->
+          <div class="slider-dots-row" id="promoDots">
+            <span class="s-dot active"></span>
+            <span class="s-dot"></span>
+            <span class="s-dot"></span>
+            <span class="s-dot"></span>
+            <span class="s-dot"></span>
           </div>
 
-          <!-- Dot Indicators -->
-          <div class="carousel-dots" id="carouselDots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-          </div>
-
-          <!-- Active Order Card with Timeline -->
-          <div class="active-order-card" id="homeActiveOrder">
-            <h3 class="active-order-title">Active Order</h3>
-            <div class="order-status-row">
-              <span class="order-status-label">Status: <b>Scheduled</b></span>
-              <span class="order-status-dot"></span>
-            </div>
-            <div class="order-covered-tag">
-              <i data-lucide="shield-check" class="covered-icon"></i>
-              <span>Covered by plan</span>
+          <!-- Quick Services (8 Grid Tiles) -->
+          <section class="section-quick">
+            <div class="quick-header-row">
+              <h3 class="quick-services-title">Quick Services</h3>
+              <a href="#" class="see-all-blue" id="seeAllServices">See all</a>
             </div>
 
-            <!-- 4-Step Timeline -->
-            <div class="timeline-track">
-              <div class="timeline-step done">
-                <div class="timeline-circle"><i data-lucide="check" class="timeline-check"></i></div>
-                <span class="timeline-label">Picked Up</span>
+            <div class="quick-services-grid">
+              <!-- 1. E-Chop -->
+              <div class="quick-tile" id="tileEChop">
+                <div class="quick-icon-box">
+                  <svg class="tile-cloche-svg" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="7.5" r="2" fill="#E21B27" />
+                    <path d="M5 20C5 12.82 10.15 8.5 16 8.5C21.85 8.5 27 12.82 27 20H5Z" fill="#E21B27"/>
+                    <path d="M3 22C3 21.45 3.45 21 4 21H28C28.55 21 29 21.45 29 22C29 22.55 28.55 23 28 23H4C3.45 23 3 22.55 3 22Z" fill="#E21B27"/>
+                  </svg>
+                </div>
+                <h4>E-Chop</h4>
+                <p>Order food you love</p>
               </div>
-              <div class="timeline-line done-line"></div>
-              <div class="timeline-step done">
-                <div class="timeline-circle"><i data-lucide="check" class="timeline-check"></i></div>
-                <span class="timeline-label">Processing</span>
+
+              <!-- 2. E-Wash -->
+              <div class="quick-tile" id="tileEWash">
+                <div class="quick-icon-box blue-tile-box">
+                  <i data-lucide="washing-machine" class="icon-blue-tile"></i>
+                </div>
+                <h4>E-Wash</h4>
+                <p>Laundry & dry cleaning</p>
               </div>
-              <div class="timeline-line"></div>
-              <div class="timeline-step">
-                <div class="timeline-circle"><i data-lucide="shirt" class="timeline-pending"></i></div>
-                <span class="timeline-label">Ready</span>
+
+              <!-- 3. Track Order -->
+              <div class="quick-tile" id="tileTrackOrder">
+                <div class="quick-icon-box green-tile-box">
+                  <i data-lucide="map-pin" class="icon-green-tile"></i>
+                </div>
+                <h4>Track Order</h4>
+                <p>Track your orders live</p>
               </div>
-              <div class="timeline-line"></div>
-              <div class="timeline-step">
-                <div class="timeline-circle"><i data-lucide="home" class="timeline-pending"></i></div>
-                <span class="timeline-label">Delivery</span>
+
+              <!-- 4. Refer & Earn -->
+              <div class="quick-tile" id="tileRefer">
+                <div class="quick-icon-box red-tile-box">
+                  <i data-lucide="user-plus" class="icon-red-tile"></i>
+                </div>
+                <h4>Refer & Earn</h4>
+                <p>Invite friends & earn</p>
+              </div>
+
+              <!-- 5. Support -->
+              <div class="quick-tile" id="tileSupport">
+                <div class="quick-icon-box blue-tile-box">
+                  <i data-lucide="message-square" class="icon-blue-tile"></i>
+                </div>
+                <h4>Support</h4>
+                <p>Get help anytime</p>
+              </div>
+
+              <!-- 6. Quality Promise -->
+              <div class="quick-tile" id="tileQuality">
+                <div class="quick-icon-box red-tile-box">
+                  <i data-lucide="shield-check" class="icon-red-tile"></i>
+                </div>
+                <h4>Quality Promise</h4>
+                <p>Top quality assurance</p>
+              </div>
+
+              <!-- 7. Schedule -->
+              <div class="quick-tile" id="tileSchedule">
+                <div class="quick-icon-box green-tile-box">
+                  <i data-lucide="clock" class="icon-green-tile"></i>
+                </div>
+                <h4>Schedule</h4>
+                <p>Pick a time that suits you</p>
+              </div>
+
+              <!-- 8. Offers -->
+              <div class="quick-tile" id="tileOffers">
+                <div class="quick-icon-box blue-tile-box">
+                  <i data-lucide="tag" class="icon-blue-tile"></i>
+                </div>
+                <h4>Offers</h4>
+                <p>Exclusive deals for you</p>
               </div>
             </div>
-          </div>
+          </section>
+
+          <!-- Recent Activity -->
+          <section class="section-recent">
+            <h3 class="recent-act-title">Recent Activity</h3>
+            <div class="recent-act-card" id="recentActivityCard">
+              <div class="act-icon-wrap">
+                <i data-lucide="washing-machine" class="act-wm-icon"></i>
+              </div>
+              <div class="act-text">
+                <h4>E-Wash Order</h4>
+                <a href="#" class="act-link">Pickup scheduled</a>
+                <p class="act-time"><i data-lucide="calendar" class="cal-mini"></i> Today, 10:30 AM</p>
+              </div>
+              <div class="act-badge-row">
+                <span class="in-progress-pill">In progress</span>
+                <i data-lucide="chevron-right" class="act-chev"></i>
+              </div>
+            </div>
+          </section>
 
           <div style="height: 100px;"></div>
         </div>
 
-        <!-- VIEW 2: E-CHOP SCREEN -->
+        <!-- =========================================== -->
+        <!-- SCREEN 2: E-CHOP SCREEN (SCREEN 2 IN MOCKUP) -->
+        <!-- =========================================== -->
         <div class="screen-view" id="view-echop" style="display: none;">
           <header class="app-header">
             <div class="location-group" id="locationSelectorBtn">
               <span class="delivery-label">DELIVERING TO</span>
               <div class="location-picker">
-                <span class="location-name" id="displayLocation">Abuja Municipal (AMAC)</span>
+                <span class="location-name" id="displayLocation">Lokoja, Kogi</span>
                 <i data-lucide="chevron-down" class="chevron-icon"></i>
               </div>
             </div>
 
             <div class="header-actions">
-              <button class="e-plan-btn" id="echopEPlanBtn">
-                <div class="e-plan-icon-wrap"><i data-lucide="calendar" class="e-plan-icon"></i></div>
-                <span class="e-plan-text">E-Plan</span>
+              <button class="notif-circle-btn" id="echopNotifBtn">
+                <i data-lucide="bell" class="bell-svg"></i>
+                <span class="blue-badge-num">1</span>
               </button>
               <button class="cart-btn" id="openCartBtn">
                 <i data-lucide="shopping-cart" class="cart-icon"></i>
@@ -186,23 +279,30 @@
           </div>
 
           <section class="section">
-            <h2 class="section-title">CATEGORIES</h2>
+            <div class="section-title-line">
+              <span>CATEGORIES</span>
+              <div class="line-fill"></div>
+            </div>
             <div class="categories-scroll" id="categoriesScroll">
               <button class="category-chip active">All</button>
               <button class="category-chip">Rice Dishes</button>
               <button class="category-chip">Swallow</button>
               <button class="category-chip">Soups</button>
-              <button class="category-chip">Proteins</button>
+              <button class="category-chip">Grills</button>
               <button class="category-chip">Drinks</button>
             </div>
           </section>
 
           <section class="section">
-            <h2 class="section-title">NEARBY PARTNERS</h2>
+            <div class="section-title-line">
+              <span>NEARBY PARTNERS</span>
+              <div class="line-fill"></div>
+            </div>
             <div class="partners-scroll">
               <div class="partner-card">
                 <div class="partner-img-wrap">
-                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" alt="Mama Titi's" />
+                  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Mama Titi's" />
+                  <div class="partner-badge-logo red-badge-bg">Mama Titi's</div>
                 </div>
                 <div class="partner-info">
                   <h3 class="partner-name">Mama Titi's</h3>
@@ -212,6 +312,7 @@
               <div class="partner-card">
                 <div class="partner-img-wrap">
                   <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" alt="Suya Spot" />
+                  <div class="partner-badge-logo dark-badge-bg">SUYA SPOT</div>
                 </div>
                 <div class="partner-info">
                   <h3 class="partner-name">Suya Spot</h3>
@@ -230,34 +331,33 @@
               <a href="#" class="see-all-link">See All <i data-lucide="arrow-right" class="arrow-icon"></i></a>
             </div>
 
-            <!-- Party Jollof Card -->
-            <div class="menu-card">
-              <div class="menu-card-body">
-                <div class="menu-left">
-                  <span class="vendor-tag">MAMA TITI'S</span>
-                  <div class="popular-badge"><i data-lucide="flame" class="flame-icon"></i><span>POPULAR</span></div>
-                  <h3 class="dish-title">Party Jollof Rice</h3>
-                  <p class="dish-desc">Smoky firewood jollof with fried plantain and coleslaw</p>
-                  <div class="dish-meta">
-                    <span class="dish-price">₦4,000</span>
-                    <div class="rating-time"><i data-lucide="star" class="star-icon"></i><span class="rating-val">4.9</span><span class="dot-sep">•</span><span class="time-val">20 min</span></div>
-                  </div>
+            <!-- Party Jollof Card Matching Mockup -->
+            <div class="menu-card-match">
+              <div class="menu-left-details">
+                <span class="vendor-tag-sm">MAMA TITI'S</span>
+                <div class="popular-badge-red"><i data-lucide="flame" class="flame-icon"></i><span>POPULAR</span></div>
+                <h3 class="dish-title-match">Party Jollof Rice</h3>
+                <p class="dish-desc-match">Smoky firewood jollof with fried plantain and coleslaw</p>
+                <div class="dish-price-rating">
+                  <span class="dish-price-bold">₦4,000</span>
+                  <div class="rating-time-row"><i data-lucide="star" class="star-icon"></i><span class="rating-val">4.9</span><span class="dot-sep">•</span><span class="time-val">20 min</span></div>
                 </div>
-                <div class="menu-right">
-                  <div class="dish-image-wrap">
-                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Jollof" class="dish-img" />
-                    <button class="add-circle-btn" id="addCircleBtn"><i data-lucide="plus" class="plus-icon"></i></button>
-                  </div>
-                  <!-- Controls displayed BELOW the meal image -->
-                  <div class="dish-image-controls">
-                    <div class="quantity-stepper sm-stepper">
-                      <button class="step-btn" id="qtyMinusBtn">−</button>
-                      <span class="quantity-val" id="qtyVal">1</span>
-                      <button class="step-btn" id="qtyPlusBtn">+</button>
-                    </div>
-                    <button class="add-order-btn sm-add" id="addOrderBtn">
-                      <span>ADD</span>
-                    </button>
+              </div>
+              
+              <div class="menu-right-stacked">
+                <div class="dish-round-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Jollof" class="dish-round-img" />
+                  <button class="add-red-circle-btn" id="addCircleBtn"><i data-lucide="plus"></i></button>
+                </div>
+                <div class="dish-actions-column">
+                  <button class="add-to-order-black-btn" id="addOrderBtn">
+                    <span>ADD TO ORDER</span>
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                  <div class="stepper-white-box">
+                    <button class="step-btn" id="qtyMinusBtn">−</button>
+                    <span class="quantity-val" id="qtyVal">1</span>
+                    <button class="step-btn" id="qtyPlusBtn">+</button>
                   </div>
                 </div>
               </div>
@@ -266,63 +366,150 @@
           <div style="height: 140px;"></div>
         </div>
 
-        <!-- VIEW 3: LAUNDRY SCREEN -->
+        <!-- =========================================== -->
+        <!-- SCREEN 3: E-WASH SCREEN (SCREEN 1 IN MOCKUP) -->
+        <!-- =========================================== -->
         <div class="screen-view" id="view-laundry" style="display: none;">
-          <header class="app-header">
-            <div>
-              <h2 class="greeting-title">Laundry & Dry Clean</h2>
-              <p class="menu-subtitle">Doorstep pickup & delivery</p>
-            </div>
-            <i data-lucide="bell" class="bell-icon"></i>
+          <!-- Top Header -->
+          <header class="ewash-header">
+            <h2 class="ewash-main-title">Let help you with<br/>the washing today.</h2>
+            <button class="ewash-refer-btn" id="ewashReferBtn">
+              <i data-lucide="gift" class="gift-icon"></i>
+              <span>REFER</span>
+            </button>
           </header>
 
-          <div class="laundry-plan-banner" id="laundryPlanBanner">
-            <div class="laundry-badge" id="laundryBadgeStatus">NO ACTIVE PLAN</div>
-            <h3 id="laundryBannerTitle">Save up to 35% with Monthly Plan</h3>
-            <p id="laundryBannerDesc">4 scheduled pickups per month with free ironing and fabric softener.</p>
-            <button class="plan-sub-btn" id="laundrySubscribeBtn">Subscribe for ₦17,000/mo →</button>
-          </div>
-
-          <div class="two-btn-row">
-            <button class="my-plan-btn" id="laundryMyPlanBtn">
-              <i data-lucide="truck"></i> Request Pick-up
-            </button>
-            <button class="pay-order-btn" id="laundryPayPerOrderBtn">
-              <i data-lucide="file-text"></i> Pay Per Order
-            </button>
-          </div>
-
-          <!-- Active Orders Card -->
-          <div class="unified-card" style="margin-top: 24px;">
-            <div class="card-header-bar">ACTIVE ORDERS</div>
-            <div class="order-empty-box" id="laundryOrdersList">
-              <i data-lucide="box" class="empty-box-icon"></i>
-              <h4 id="laundryOrderHead">No active orders</h4>
-              <p id="laundryOrderSub">Tap "Pay Per Order" or "Request Pick-up" to schedule</p>
+          <!-- Big Blue Standard Plan Card -->
+          <div class="standard-plan-card" id="standardPlanCard">
+            <div class="plan-top-row">
+              <h3 class="plan-name-title">Standard Plan</h3>
+              <button class="transactions-pill-btn" id="planTransactionsBtn">
+                <i data-lucide="file-text" class="tx-icon"></i>
+                <span>Transactions</span>
+              </button>
+            </div>
+            <div class="expired-tag-pill">
+              <i data-lucide="clock" class="clock-icon"></i>
+              <span>Expired</span>
+            </div>
+            <p class="plan-expire-sub">Expired on July 6, 2026 —<br/>renew to keep using your plan</p>
+            <div class="plan-bottom-action">
+              <button class="renew-plan-btn" id="renewPlanBtn">Renew Plan</button>
             </div>
           </div>
 
-          <!-- Order History Card -->
-          <div class="unified-card" style="margin-top: 16px;">
-            <div class="card-header-bar">ORDER HISTORY</div>
-            <div class="order-empty-box">
-              <p>No completed past orders</p>
+          <!-- Two Big Action Buttons Side-by-Side -->
+          <div class="ewash-actions-row">
+            <button class="ewash-big-btn red-btn-bg" id="ewashRequestPickupBtn">
+              <div class="btn-inner-flex">
+                <i data-lucide="shopping-bag" class="btn-svg-icon"></i>
+                <span>Request Pickup</span>
+              </div>
+            </button>
+            <button class="ewash-big-btn blue-btn-bg" id="ewashPayPerOrderBtn">
+              <div class="btn-inner-flex">
+                <i data-lucide="bike" class="btn-svg-icon"></i>
+                <span>Pay Per Order</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Two Circular Quick Action Links -->
+          <div class="circle-actions-row">
+            <div class="circle-action-item" id="circleOrderBtn">
+              <div class="circle-action-icon">
+                <i data-lucide="clipboard-list"></i>
+              </div>
+              <span>Order</span>
+            </div>
+            <div class="circle-action-item" id="circleScheduleBtn">
+              <div class="circle-action-icon">
+                <i data-lucide="calendar"></i>
+              </div>
+              <span>Schedule</span>
             </div>
           </div>
+
+          <!-- Active Order Card -->
+          <div class="ewash-active-order-card" id="ewashActiveOrderCard">
+            <div class="order-card-header">
+              <h3 class="order-card-title">Active Order</h3>
+              <div class="covered-plan-badge">
+                <i data-lucide="tag" class="tag-sm-icon"></i>
+                <span>Covered by plan</span>
+              </div>
+            </div>
+            <div class="order-status-row">
+              <span class="status-text">Status: <b>Scheduled</b></span>
+              <span class="status-radio-empty"></span>
+            </div>
+
+            <!-- 4-Step Timeline with Red Circles -->
+            <div class="ewash-timeline-track">
+              <div class="ewash-step">
+                <div class="ewash-circle-active">
+                  <i data-lucide="check" class="check-white"></i>
+                </div>
+                <span class="ewash-step-label active-label">Picked Up</span>
+              </div>
+              <div class="ewash-line line-active"></div>
+              <div class="ewash-step">
+                <div class="ewash-circle-active">
+                  <i data-lucide="check" class="check-white"></i>
+                </div>
+                <span class="ewash-step-label active-label">Processing</span>
+              </div>
+              <div class="ewash-line line-dark"></div>
+              <div class="ewash-step">
+                <div class="ewash-circle-outline">
+                  <i data-lucide="shirt" class="hanger-icon"></i>
+                </div>
+                <span class="ewash-step-label">Ready</span>
+              </div>
+              <div class="ewash-line line-dashed"></div>
+              <div class="ewash-step">
+                <div class="ewash-circle-outline">
+                  <i data-lucide="home" class="home-icon-step"></i>
+                </div>
+                <span class="ewash-step-label">Delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Section -->
+          <div class="recent-orders-section">
+            <h3 class="recent-orders-heading">Recent Orders</h3>
+            <div class="order-history-item-card" id="orderHistoryItem">
+              <div class="order-item-top">
+                <span class="order-id-bold">Order #239604</span>
+                <i data-lucide="chevron-right" class="order-chev-icon"></i>
+              </div>
+              <div class="order-item-bottom">
+                <div class="items-count-row">
+                  <i data-lucide="calendar" class="cal-item-icon"></i>
+                  <span>10 items</span>
+                </div>
+                <span class="order-date-text">July 05, 2026</span>
+              </div>
+            </div>
+          </div>
+
           <div style="height: 100px;"></div>
         </div>
 
-        <!-- VIEW 4: ACCOUNT SCREEN -->
+        <!-- =========================================== -->
+        <!-- SCREEN 4: PROFILE SCREEN -->
+        <!-- =========================================== -->
         <div class="screen-view" id="view-account" style="display: none;">
           <header class="app-header">
-            <h2 class="greeting-title">My Account</h2>
+            <h2 class="greeting-title">Profile</h2>
           </header>
           <div class="profile-card">
-            <div class="avatar-circle">E</div>
+            <div class="avatar-circle">S</div>
             <div class="profile-info">
-              <h3>Emeka Okafor</h3>
+              <h3>Suleiman</h3>
               <p>+234 812 345 6789</p>
-              <span class="loc-tag">Abuja Municipal (AMAC), FCT</span>
+              <span class="loc-tag">Lokoja, Kogi State</span>
             </div>
           </div>
 
@@ -334,12 +521,12 @@
             </div>
             <div class="setting-item" id="accountLocationTile">
               <i data-lucide="map-pin" class="setting-icon"></i>
-              <div class="setting-text"><h4>Delivery Locations</h4><p id="accountLocText">Abuja Municipal, AMAC</p></div>
+              <div class="setting-text"><h4>Delivery Locations</h4><p id="accountLocText">Lokoja, Kogi State</p></div>
               <i data-lucide="chevron-right" class="arrow-right"></i>
             </div>
             <div class="setting-item" id="accountEPlanTile">
               <i data-lucide="zap" class="setting-icon"></i>
-              <div class="setting-text"><h4>E-Plan Surprise Meal Rules</h4><p>Configure dietary exclusions</p></div>
+              <div class="setting-text"><h4>Dietary Rules & Exclusions</h4><p>Configure meal preferences</p></div>
               <i data-lucide="chevron-right" class="arrow-right"></i>
             </div>
           </div>
@@ -363,7 +550,7 @@
         </div>
       </div>
 
-      <!-- BOTTOM NAVIGATION BAR (Home as default active tab) -->
+      <!-- BOTTOM NAVIGATION BAR MATCHING MOCKUP -->
       <nav class="bottom-nav" id="bottomNav">
         <!-- 1. Home -->
         <button class="nav-item active" id="navTab0">
@@ -383,10 +570,10 @@
               <path d="M3 22C3 21.45 3.45 21 4 21H28C28.55 21 29 21.45 29 22C29 22.55 28.55 23 28 23H4C3.45 23 3 22.55 3 22Z" fill="#E21B27"/>
             </svg>
           </div>
-          <span class="active-label">E-Chop</span>
+          <span>E-Chop</span>
         </button>
 
-        <!-- 3. Laundry (Exact Washing Machine) -->
+        <!-- 3. E-Wash (Exact Washing Machine) -->
         <button class="nav-item" id="navTab2">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <rect x="3" y="2" width="18" height="20" rx="3"/>
@@ -396,101 +583,23 @@
             <circle cx="12" cy="14.5" r="4.5"/>
             <path d="M14.5 12.5a3 3 0 0 0-4 0"/>
           </svg>
-          <span>Laundry</span>
+          <span>E-Wash</span>
         </button>
 
-        <!-- 4. Account (Exact User in Circle) -->
+        <!-- 4. Profile (Exact User in Circle) -->
         <button class="nav-item" id="navTab3">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="10"/>
             <circle cx="12" cy="10" r="3.2"/>
             <path d="M6.2 18.5C7.5 16 9.5 15 12 15C14.5 15 16.5 16 17.8 18.5"/>
           </svg>
-          <span>Account</span>
+          <span>Profile</span>
         </button>
       </nav>
 
     </div>
 
-    <!-- MODAL 1: E-PLAN 3-STEP SETUP WIZARD -->
-    <div class="modal-overlay" id="ePlanWizardModal">
-      <div class="modal-card">
-        <div class="modal-header">
-          <div>
-            <h3 class="modal-title" id="wizardTitle">E-Plan: Step 1 of 3 (Budget)</h3>
-            <p class="modal-subtitle">Lock your meal budget for spontaneous delivery</p>
-          </div>
-          <button class="close-modal-btn" id="closeWizardModalBtn"><i data-lucide="x"></i></button>
-        </div>
-
-        <!-- Step 1: Budget & Windows -->
-        <div id="wizardStep1">
-          <label class="modal-label">HOW MUCH DO YOU WANT TO LOCK? (MIN ₦20,000)</label>
-          <input type="number" class="modal-input" id="lockAmountInput" value="25000" />
-
-          <label class="modal-label" style="margin-top: 14px;">DURATION</label>
-          <div class="duration-row">
-            <button class="duration-btn active" id="dur1w">1 Week (~4-6 meals)</button>
-            <button class="duration-btn" id="dur2w">2 Weeks (~8-12 meals)</button>
-          </div>
-
-          <label class="modal-label" style="margin-top: 14px;">SURPRISE DELIVERY WINDOWS</label>
-          <div class="toggle-row">
-            <span>Lunch (12:00 PM – 2:00 PM)</span>
-            <input type="checkbox" checked />
-          </div>
-          <div class="toggle-row">
-            <span>Dinner (5:00 PM – 8:00 PM)</span>
-            <input type="checkbox" checked />
-          </div>
-          <button class="subscribe-btn blue-btn" id="wizardToStep2Btn">Next: Dietary Exclusions →</button>
-        </div>
-
-        <!-- Step 2: Dietary Exclusions -->
-        <div id="wizardStep2" style="display: none;">
-          <label class="modal-label">PROTEINS TO EXCLUDE</label>
-          <div class="chips-wrap" id="proteinChips">
-            <span class="chip active">Pork</span>
-            <span class="chip">Beef</span>
-            <span class="chip">Chicken</span>
-            <span class="chip">Fish</span>
-            <span class="chip">Shellfish</span>
-            <span class="chip">Offal</span>
-          </div>
-
-          <label class="modal-label" style="margin-top: 14px;">ALLERGENS & RELIGIOUS</label>
-          <div class="chips-wrap" id="allergenChips">
-            <span class="chip active">Peanuts</span>
-            <span class="chip">Gluten</span>
-            <span class="chip">Dairy</span>
-            <span class="chip">Very Spicy</span>
-            <span class="chip">Halal Only</span>
-          </div>
-
-          <div class="wizard-nav-row">
-            <button class="back-btn" id="wizardBackToStep1Btn">← Back</button>
-            <button class="subscribe-btn blue-btn" id="wizardToStep3Btn">Next: Review & Lock →</button>
-          </div>
-        </div>
-
-        <!-- Step 3: Review & Lock Wallet -->
-        <div id="wizardStep3" style="display: none;">
-          <div class="lock-notice-box">
-            <h4>🔒 Important Wallet Lock Notice</h4>
-            <p><span id="reviewLockVal">₦25,000</span> will be locked from your Hemera Wallet strictly for surprise meals.</p>
-          </div>
-          <div class="summary-box">
-            <div class="sum-line"><span>Locked Amount</span><b id="summaryAmount">₦25,000</b></div>
-            <div class="sum-line"><span>Duration</span><b id="summaryDur">1 Week (~4-6 meals)</b></div>
-            <div class="sum-line"><span>Excluded</span><b>Pork, Peanuts</b></div>
-          </div>
-          <button class="subscribe-btn red-btn" id="activateEPlanBtn">Lock ₦25,000 & Activate Plan</button>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- MODAL 2: CART / CHECKOUT -->
+    <!-- MODAL: CART / CHECKOUT -->
     <div class="modal-overlay" id="cartModal">
       <div class="modal-card">
         <div class="modal-header">
@@ -507,7 +616,7 @@
             <b>₦3,700</b>
           </div>
           <div class="cart-line-item">
-            <span>Delivery Fee (Abuja AMAC)</span>
+            <span>Delivery Fee (Lokoja, Kogi)</span>
             <b>₦700</b>
           </div>
           <div class="cart-line-item total-line">
@@ -519,7 +628,7 @@
       </div>
     </div>
 
-    <!-- MODAL 3: LOCATION SELECTOR -->
+    <!-- MODAL: LOCATION SELECTOR -->
     <div class="modal-overlay" id="locationModal">
       <div class="modal-card">
         <div class="modal-header">
@@ -528,16 +637,16 @@
         </div>
         <label class="modal-label">STATE</label>
         <select class="modal-select" id="stateSelect">
+          <option value="Kogi">Kogi (Lokoja)</option>
           <option value="Abuja">FCT - Abuja</option>
           <option value="Lagos">Lagos</option>
-          <option value="Kogi">Kogi (Lokoja)</option>
           <option value="Rivers">Rivers (Port Harcourt)</option>
         </select>
         <label class="modal-label" style="margin-top: 12px;">LGA / DISTRICT</label>
         <select class="modal-select" id="lgaSelect">
+          <option value="Lokoja, Kogi">Lokoja, Kogi</option>
           <option value="Abuja Municipal (AMAC)">Abuja Municipal (AMAC)</option>
           <option value="Bwari">Bwari</option>
-          <option value="Maitama / Garki">Maitama / Garki</option>
           <option value="Ikeja">Ikeja</option>
         </select>
         <button class="subscribe-btn" id="saveLocationBtn">Save Location</button>

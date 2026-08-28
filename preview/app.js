@@ -1,12 +1,8 @@
 // State Variables
 let walletBalance = 65000;
-let lockedBalance = 0;
 let cartCount = 2;
 let itemQuantity = 1;
-let selectedDuration = 7;
-let hasActiveEPlan = false;
-let hasActiveLaundry = false;
-let currentTab = 0; // 0 = Home, 1 = E-Chop, 2 = Laundry, 3 = Account
+let currentTab = 0; // 0 = Home, 1 = E-Chop, 2 = E-Wash, 3 = Profile
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize Icons
@@ -41,35 +37,83 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. Home Screen Action Listeners
-  const homeEPlan = document.getElementById('homeEPlanBtn');
-  if (homeEPlan) homeEPlan.addEventListener('click', openEPlanFlow);
+  // ==========================================
+  // HOME SCREEN (SCREEN 3) INTERACTION EVENTS
+  // ==========================================
 
-  const noActivePlan = document.getElementById('homeNoActivePlan');
-  if (noActivePlan) noActivePlan.addEventListener('click', openEPlanFlow);
+  // Header actions
+  const homeRefer = document.getElementById('homeReferBtn');
+  if (homeRefer) homeRefer.addEventListener('click', showReferralAlert);
 
-  const referBtn = document.getElementById('referBtn');
-  if (referBtn) referBtn.addEventListener('click', () => alert('🎁 Share your referral code with friends and earn ₦500 credit each!'));
+  const homeNotif = document.getElementById('homeNotifBtn');
+  if (homeNotif) homeNotif.addEventListener('click', () => alert('🔔 1 new notification: Your E-Wash laundry pickup is scheduled for 10:30 AM.'));
 
-  // Carousel slide buttons
-  const carPickup = document.getElementById('carouselRequestPickup');
-  if (carPickup) carPickup.addEventListener('click', () => switchTab(2));
+  // Big Hero Banner button: Order E-Chop
+  const heroOrderBtn = document.getElementById('heroOrderEChopBtn');
+  if (heroOrderBtn) {
+    heroOrderBtn.addEventListener('click', () => switchTab(1));
+  }
 
-  const carEChop = document.getElementById('carouselEChop');
-  if (carEChop) carEChop.addEventListener('click', () => switchTab(1));
+  const heroBanner = document.getElementById('homeHeroBanner');
+  if (heroBanner) {
+    heroBanner.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON') {
+        switchTab(1);
+      }
+    });
+  }
 
-  const carEPlan = document.getElementById('carouselEPlan');
-  if (carEPlan) carEPlan.addEventListener('click', openEPlanFlow);
+  // Promo Slider Cards (Clickable)
+  const promoEChop = document.getElementById('promoEChopCard');
+  if (promoEChop) promoEChop.addEventListener('click', () => switchTab(1));
 
-  const carWallet = document.getElementById('carouselWallet');
-  if (carWallet) carWallet.addEventListener('click', fundWalletDemo);
+  const promoEWash = document.getElementById('promoEWashCard');
+  if (promoEWash) promoEWash.addEventListener('click', () => switchTab(2));
 
-  // Touch swipe for carousel
-  initCarouselSwipe();
+  const promoRefer = document.getElementById('promoReferCard');
+  if (promoRefer) promoRefer.addEventListener('click', showReferralAlert);
 
-  // 6. E-Chop Screen Listeners
-  const echopEPlan = document.getElementById('echopEPlanBtn');
-  if (echopEPlan) echopEPlan.addEventListener('click', openEPlanFlow);
+  // Init Slider drag & dots
+  initPromoSlider();
+
+  // 8 Quick Service Tiles (All Clickable)
+  const tileEChop = document.getElementById('tileEChop');
+  if (tileEChop) tileEChop.addEventListener('click', () => switchTab(1));
+
+  const tileEWash = document.getElementById('tileEWash');
+  if (tileEWash) tileEWash.addEventListener('click', () => switchTab(2));
+
+  const tileTrack = document.getElementById('tileTrackOrder');
+  if (tileTrack) tileTrack.addEventListener('click', () => alert('📍 Live Tracker: Driver is 8 mins away for your order.'));
+
+  const tileReferEarn = document.getElementById('tileRefer');
+  if (tileReferEarn) tileReferEarn.addEventListener('click', showReferralAlert);
+
+  const tileSupport = document.getElementById('tileSupport');
+  if (tileSupport) tileSupport.addEventListener('click', () => alert('💬 Customer Support: Live chat is available 24/7.'));
+
+  const tileQuality = document.getElementById('tileQuality');
+  if (tileQuality) tileQuality.addEventListener('click', () => alert('🛡 Quality Promise: 100% satisfaction guarantee or free re-wash!'));
+
+  const tileSchedule = document.getElementById('tileSchedule');
+  if (tileSchedule) tileSchedule.addEventListener('click', () => switchTab(2));
+
+  const tileOffers = document.getElementById('tileOffers');
+  if (tileOffers) tileOffers.addEventListener('click', () => switchTab(1));
+
+  const seeAll = document.getElementById('seeAllServices');
+  if (seeAll) seeAll.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('📋 Showing all 8 Hemera express services.');
+  });
+
+  // Recent Activity Card (Clickable)
+  const recentAct = document.getElementById('recentActivityCard');
+  if (recentAct) recentAct.addEventListener('click', () => switchTab(2));
+
+  // ===========================================
+  // E-CHOP SCREEN (SCREEN 2) INTERACTION EVENTS
+  // ===========================================
 
   const openCart = document.getElementById('openCartBtn');
   if (openCart) openCart.addEventListener('click', openCartModal);
@@ -100,17 +144,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Laundry Screen Listeners
-  const laundrySub = document.getElementById('laundrySubscribeBtn');
-  if (laundrySub) laundrySub.addEventListener('click', openLaundryPlanModal);
+  // ===========================================
+  // E-WASH SCREEN (SCREEN 1) INTERACTION EVENTS
+  // ===========================================
 
-  const laundryMyPlan = document.getElementById('laundryMyPlanBtn');
-  if (laundryMyPlan) laundryMyPlan.addEventListener('click', openLaundryPlanModal);
+  const ewashRefer = document.getElementById('ewashReferBtn');
+  if (ewashRefer) ewashRefer.addEventListener('click', showReferralAlert);
 
-  const laundryPayPer = document.getElementById('laundryPayPerOrderBtn');
-  if (laundryPayPer) laundryPayPer.addEventListener('click', openLaundryItemPicker);
+  const planTx = document.getElementById('planTransactionsBtn');
+  if (planTx) planTx.addEventListener('click', () => alert('📄 Standard Plan Transactions:\n• June 06, 2026: ₦17,000 (Subscribed)\n• 4 pickups completed'));
 
-  // 8. Account Screen Listeners
+  const renewBtn = document.getElementById('renewPlanBtn');
+  if (renewBtn) renewBtn.addEventListener('click', renewStandardPlan);
+
+  const ewashPickup = document.getElementById('ewashRequestPickupBtn');
+  if (ewashPickup) ewashPickup.addEventListener('click', () => alert('🧺 Request Pickup: Scheduled driver for doorstep laundry pickup.'));
+
+  const ewashPayPer = document.getElementById('ewashPayPerOrderBtn');
+  if (ewashPayPer) ewashPayPer.addEventListener('click', () => alert('🚲 Pay Per Order: Pick shirts, suits, native wear to calculate order total.'));
+
+  const circleOrder = document.getElementById('circleOrderBtn');
+  if (circleOrder) circleOrder.addEventListener('click', () => alert('📋 Order Details: 10 items currently processing at wash hub.'));
+
+  const circleSchedule = document.getElementById('circleScheduleBtn');
+  if (circleSchedule) circleSchedule.addEventListener('click', () => alert('📅 Schedule: Next pickup window selected: Tomorrow 9:00 AM - 12:00 PM.'));
+
+  const orderHist = document.getElementById('orderHistoryItem');
+  if (orderHist) orderHist.addEventListener('click', () => alert('📦 Order #239604 Details:\n• 6 Shirts, 2 Trousers, 2 Native Kaftans\n• Delivered July 05, 2026'));
+
+  // ===========================================
+  // PROFILE SCREEN & MODAL LISTENERS
+  // ===========================================
+
   const accWallet = document.getElementById('accountWalletTile');
   if (accWallet) accWallet.addEventListener('click', fundWalletDemo);
 
@@ -118,35 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (accLoc) accLoc.addEventListener('click', openLocationModal);
 
   const accEPlan = document.getElementById('accountEPlanTile');
-  if (accEPlan) accEPlan.addEventListener('click', openEPlanFlow);
-
-  // 9. Wizard Step Listeners
-  const toStep2 = document.getElementById('wizardToStep2Btn');
-  if (toStep2) toStep2.addEventListener('click', () => goToWizardStep(2));
-
-  const backToStep1 = document.getElementById('wizardBackToStep1Btn');
-  if (backToStep1) backToStep1.addEventListener('click', () => goToWizardStep(1));
-
-  const toStep3 = document.getElementById('wizardToStep3Btn');
-  if (toStep3) toStep3.addEventListener('click', () => goToWizardStep(3));
-
-  const actEPlan = document.getElementById('activateEPlanBtn');
-  if (actEPlan) actEPlan.addEventListener('click', activateEPlan);
-
-  const dur1 = document.getElementById('dur1w');
-  if (dur1) dur1.addEventListener('click', () => selectDuration(7));
-
-  const dur2 = document.getElementById('dur2w');
-  if (dur2) dur2.addEventListener('click', () => selectDuration(14));
-
-  // Chip toggles in wizard
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => chip.classList.toggle('active'));
-  });
-
-  // Modal Closes
-  const closeWiz = document.getElementById('closeWizardModalBtn');
-  if (closeWiz) closeWiz.addEventListener('click', closeAllModals);
+  if (accEPlan) accEPlan.addEventListener('click', () => alert('🥗 Dietary Preferences: Pork & Peanuts excluded.'));
 
   const closeCart = document.getElementById('closeCartModalBtn');
   if (closeCart) closeCart.addEventListener('click', closeAllModals);
@@ -190,7 +227,7 @@ function switchTab(index) {
     }
   });
 
-  // Show floating cart bar only when on E-Chop and cart > 0
+  // Show floating cart bar only when on E-Chop (tab 1) and cartCount > 0
   const floatBar = document.getElementById('floatingOrderBar');
   if (floatBar) {
     floatBar.style.display = (index === 1 && cartCount > 0) ? 'flex' : 'none';
@@ -241,67 +278,6 @@ function addJollofToCart() {
   }
 }
 
-// E-Plan Wizard Flow
-function openEPlanFlow() {
-  goToWizardStep(1);
-  const modal = document.getElementById('ePlanWizardModal');
-  if (modal) modal.style.display = 'flex';
-  if (window.lucide) window.lucide.createIcons();
-}
-
-function goToWizardStep(step) {
-  document.getElementById('wizardStep1').style.display = step === 1 ? 'block' : 'none';
-  document.getElementById('wizardStep2').style.display = step === 2 ? 'block' : 'none';
-  document.getElementById('wizardStep3').style.display = step === 3 ? 'block' : 'none';
-
-  const titles = {
-    1: 'E-Plan: Step 1 of 3 (Budget & Windows)',
-    2: 'E-Plan: Step 2 of 3 (Dietary Rules)',
-    3: 'E-Plan: Step 3 of 3 (Review & Lock Wallet)'
-  };
-  const titleEl = document.getElementById('wizardTitle');
-  if (titleEl) titleEl.textContent = titles[step];
-
-  if (step === 3) {
-    const val = parseInt(document.getElementById('lockAmountInput').value) || 25000;
-    document.getElementById('reviewLockVal').textContent = `₦${val.toLocaleString()}`;
-    document.getElementById('summaryAmount').textContent = `₦${val.toLocaleString()}`;
-    document.getElementById('summaryDur').textContent = `${selectedDuration === 7 ? '1 Week' : '2 Weeks'} (~${selectedDuration === 7 ? '4-6' : '8-12'} meals)`;
-  }
-}
-
-function selectDuration(days) {
-  selectedDuration = days;
-  document.getElementById('dur1w').classList.toggle('active', days === 7);
-  document.getElementById('dur2w').classList.toggle('active', days === 14);
-}
-
-function activateEPlan() {
-  const amount = parseInt(document.getElementById('lockAmountInput').value) || 25000;
-  if (walletBalance < amount) {
-    alert('Insufficient wallet balance! Please fund your wallet first.');
-    return;
-  }
-
-  walletBalance -= amount;
-  lockedBalance += amount;
-  hasActiveEPlan = true;
-
-  updateWalletDisplays();
-  closeAllModals();
-
-  // Toggle plan cards on home screen
-  const noActivePlan = document.getElementById('homeNoActivePlan');
-  const activePlan = document.getElementById('homeActivePlan');
-  const remainingEl = document.getElementById('homePlanRemaining');
-  if (noActivePlan) noActivePlan.style.display = 'none';
-  if (activePlan) activePlan.style.display = 'block';
-  if (remainingEl) remainingEl.textContent = `₦${amount.toLocaleString()}`;
-
-  alert(`🎉 Success! ₦${amount.toLocaleString()} has been locked. Your E-Plan surprise meal deliveries are now active!`);
-  switchTab(0);
-}
-
 // Modals
 function openCartModal() {
   const modal = document.getElementById('cartModal');
@@ -340,126 +316,44 @@ function placeOrderDemo() {
 
 function fundWalletDemo() {
   walletBalance += 10000;
-  updateWalletDisplays();
+  const accBal = document.getElementById('accountWalletVal');
+  if (accBal) accBal.textContent = `₦${walletBalance.toLocaleString()}`;
   alert('💳 ₦10,000 added to your Hemera Wallet via Flutterwave mock!');
 }
 
-function openLaundryPlanModal() {
-  if (confirm('Subscribe to Basic Wash & Fold Plan (₦17,000/month)?')) {
+function showReferralAlert() {
+  alert('🎁 Referral Rewards:\nShare code "SULEIMAN500" with friends. They get ₦500 off their first order and you earn ₦500 credit!');
+}
+
+function renewStandardPlan() {
+  if (confirm('Renew Standard Laundry Plan for ₦17,000/month? (4 scheduled pickups + free ironing)')) {
     walletBalance -= 17000;
-    hasActiveLaundry = true;
-    updateWalletDisplays();
-    const badge = document.getElementById('laundryBadgeStatus');
-    const title = document.getElementById('laundryBannerTitle');
-    const desc = document.getElementById('laundryBannerDesc');
-    const btn = document.getElementById('laundrySubscribeBtn');
-    
-    if (badge) {
-      badge.textContent = 'ACTIVE PLAN';
-      badge.style.background = '#2D6A4F';
-    }
-    if (title) title.textContent = 'Basic Wash & Fold (Active)';
-    if (desc) desc.textContent = '4 scheduled pickups remaining this month. Free ironing & delivery.';
-    if (btn) btn.style.display = 'none';
-
-    alert('🎉 Subscribed! You can now schedule doorstep pickups with zero checkout fees.');
+    alert('🎉 Standard Plan Renewed Successfully! Valid until September 28, 2026.');
   }
 }
 
-function openLaundryItemPicker() {
-  alert('Opening Laundry Item Selector: Pick Shirts, Suits, Agbada & Trousers to schedule pickup.');
-}
+// Slidable Promo Cards Controller with Dots Sync
+function initPromoSlider() {
+  const slider = document.getElementById('promoSlider');
+  const dots = document.querySelectorAll('#promoDots .s-dot');
+  if (!slider) return;
 
-function updateWalletDisplays() {
-  const homeBal = document.getElementById('homeWalletBalance');
-  const accBal = document.getElementById('accountWalletVal');
-  const lockedNote = document.getElementById('homeLockedNote');
-  const lockedText = document.getElementById('homeLockedText');
+  slider.addEventListener('scroll', () => {
+    const scrollLeft = slider.scrollLeft;
+    const cardWidth = 195; // card width + gap
+    const activeIndex = Math.min(dots.length - 1, Math.round(scrollLeft / cardWidth));
 
-  if (homeBal) homeBal.textContent = `₦${walletBalance.toLocaleString()}`;
-  if (accBal) accBal.textContent = `₦${walletBalance.toLocaleString()}`;
-
-  if (lockedBalance > 0 && lockedNote && lockedText) {
-    lockedNote.style.display = 'flex';
-    lockedText.textContent = `₦${lockedBalance.toLocaleString()} locked in active E-Plan`;
-  }
-}
-
-// Swipeable Carousel Controller
-let currentSlide = 0;
-const totalSlides = 4;
-
-function initCarouselSwipe() {
-  const container = document.getElementById('homeCarousel');
-  const track = document.getElementById('carouselTrack');
-  const dots = document.querySelectorAll('#carouselDots .dot');
-
-  if (!container || !track) return;
-
-  let startX = 0;
-  let currentX = 0;
-  let isDragging = false;
-
-  // Touch Events
-  container.addEventListener('touchstart', (e) => {
-    startX = e.touches[0].clientX;
-    isDragging = true;
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === activeIndex);
+    });
   }, { passive: true });
 
-  container.addEventListener('touchmove', (e) => {
-    if (!isDragging) return;
-    currentX = e.touches[0].clientX;
-  }, { passive: true });
-
-  container.addEventListener('touchend', () => {
-    if (!isDragging) return;
-    isDragging = false;
-    const diff = startX - currentX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0 && currentSlide < totalSlides - 1) {
-        goToSlide(currentSlide + 1);
-      } else if (diff < 0 && currentSlide > 0) {
-        goToSlide(currentSlide - 1);
-      }
-    }
-  });
-
-  // Mouse Drag Events for Desktop
-  container.addEventListener('mousedown', (e) => {
-    startX = e.clientX;
-    isDragging = true;
-  });
-
-  window.addEventListener('mouseup', (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    const diff = startX - e.clientX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0 && currentSlide < totalSlides - 1) {
-        goToSlide(currentSlide + 1);
-      } else if (diff < 0 && currentSlide > 0) {
-        goToSlide(currentSlide - 1);
-      }
-    }
-  });
-
-  // Clickable dots
   dots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => goToSlide(idx));
+    dot.addEventListener('click', () => {
+      slider.scrollTo({
+        left: idx * 195,
+        behavior: 'smooth'
+      });
+    });
   });
 }
-
-function goToSlide(index) {
-  currentSlide = index;
-  const track = document.getElementById('carouselTrack');
-  const dots = document.querySelectorAll('#carouselDots .dot');
-
-  if (track) {
-    track.style.transform = `translateX(-${currentSlide * 25}%)`;
-  }
-
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle('active', idx === currentSlide);
-  });
-}
-

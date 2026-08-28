@@ -43,7 +43,7 @@ class MainShellScreen extends ConsumerWidget {
     );
   }
 
-  // Standard Bottom Navigation: 1. Home, 2. E-Chop, 3. Laundry, 4. Account
+  // Standard Bottom Navigation: 1. Home, 2. E-Chop, 3. E-Wash, 4. Profile
   Widget _buildStandardCustomerBottomNav(BuildContext context, WidgetRef ref) {
     final currentIndex = navigationShell.currentIndex;
 
@@ -70,7 +70,7 @@ class MainShellScreen extends ConsumerWidget {
         ),
         _buildCustomSvgItem(
           index: 2,
-          label: 'Laundry',
+          label: 'E-Wash',
           customWidget: CustomWashingMachineIcon(
             size: 24,
             color: currentIndex == 2 ? AppColors.red : AppColors.textMuted,
@@ -80,7 +80,7 @@ class MainShellScreen extends ConsumerWidget {
         ),
         _buildNavItem(
           index: 3,
-          label: 'Account',
+          label: 'Profile',
           icon: Icons.account_circle_outlined,
           activeIcon: Icons.account_circle,
           isActive: currentIndex == 3,
