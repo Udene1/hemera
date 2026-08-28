@@ -42,31 +42,30 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 5. Home Screen Action Listeners
-  const fundBtn = document.getElementById('fundWalletBtn');
-  if (fundBtn) {
-    fundBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      fundWalletDemo();
-    });
-  }
-
   const homeEPlan = document.getElementById('homeEPlanBtn');
   if (homeEPlan) homeEPlan.addEventListener('click', openEPlanFlow);
 
-  const addPlanPlus = document.getElementById('addPlanPlusBtn');
-  if (addPlanPlus) addPlanPlus.addEventListener('click', openEPlanFlow);
+  const noActivePlan = document.getElementById('homeNoActivePlan');
+  if (noActivePlan) noActivePlan.addEventListener('click', openEPlanFlow);
 
-  const cardLaundry = document.getElementById('cardGoLaundry');
-  if (cardLaundry) cardLaundry.addEventListener('click', () => switchTab(2));
+  const referBtn = document.getElementById('referBtn');
+  if (referBtn) referBtn.addEventListener('click', () => alert('🎁 Share your referral code with friends and earn ₦500 credit each!'));
 
-  const cardEchop = document.getElementById('cardGoEchop');
-  if (cardEchop) cardEchop.addEventListener('click', () => switchTab(1));
+  // Carousel slide buttons
+  const carPickup = document.getElementById('carouselRequestPickup');
+  if (carPickup) carPickup.addEventListener('click', () => switchTab(2));
 
-  const quickFood = document.getElementById('quickOrderFood');
-  if (quickFood) quickFood.addEventListener('click', () => switchTab(1));
+  const carEChop = document.getElementById('carouselEChop');
+  if (carEChop) carEChop.addEventListener('click', () => switchTab(1));
 
-  const quickLaundry = document.getElementById('quickWashLaundry');
-  if (quickLaundry) quickLaundry.addEventListener('click', () => switchTab(2));
+  const carEPlan = document.getElementById('carouselEPlan');
+  if (carEPlan) carEPlan.addEventListener('click', openEPlanFlow);
+
+  const carWallet = document.getElementById('carouselWallet');
+  if (carWallet) carWallet.addEventListener('click', fundWalletDemo);
+
+  // Touch swipe for carousel
+  initCarouselSwipe();
 
   // 6. E-Chop Screen Listeners
   const echopEPlan = document.getElementById('echopEPlanBtn');
@@ -291,11 +290,12 @@ function activateEPlan() {
   updateWalletDisplays();
   closeAllModals();
 
-  const emptyCard = document.getElementById('homeEmptyPlan');
-  const activeCard = document.getElementById('homeActiveEPlan');
+  // Toggle plan cards on home screen
+  const noActivePlan = document.getElementById('homeNoActivePlan');
+  const activePlan = document.getElementById('homeActivePlan');
   const remainingEl = document.getElementById('homePlanRemaining');
-  if (emptyCard) emptyCard.style.display = 'none';
-  if (activeCard) activeCard.style.display = 'flex';
+  if (noActivePlan) noActivePlan.style.display = 'none';
+  if (activePlan) activePlan.style.display = 'block';
   if (remainingEl) remainingEl.textContent = `₦${amount.toLocaleString()}`;
 
   alert(`🎉 Success! ₦${amount.toLocaleString()} has been locked. Your E-Plan surprise meal deliveries are now active!`);
@@ -384,3 +384,82 @@ function updateWalletDisplays() {
     lockedText.textContent = `₦${lockedBalance.toLocaleString()} locked in active E-Plan`;
   }
 }
+
+// Swipeable Carousel Controller
+let currentSlide = 0;
+const totalSlides = 4;
+
+function initCarouselSwipe() {
+  const container = document.getElementById('homeCarousel');
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('#carouselDots .dot');
+
+  if (!container || !track) return;
+
+  let startX = 0;
+  let currentX = 0;
+  let isDragging = false;
+
+  // Touch Events
+  container.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+  }, { passive: true });
+
+  container.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    currentX = e.touches[0].clientX;
+  }, { passive: true });
+
+  container.addEventListener('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = startX - currentX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0 && currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      } else if (diff < 0 && currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+  });
+
+  // Mouse Drag Events for Desktop
+  container.addEventListener('mousedown', (e) => {
+    startX = e.clientX;
+    isDragging = true;
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = startX - e.clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0 && currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      } else if (diff < 0 && currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+  });
+
+  // Clickable dots
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => goToSlide(idx));
+  });
+}
+
+function goToSlide(index) {
+  currentSlide = index;
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('#carouselDots .dot');
+
+  if (track) {
+    track.style.transform = `translateX(-${currentSlide * 25}%)`;
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle('active', idx === currentSlide);
+  });
+}
+
