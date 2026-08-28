@@ -610,6 +610,11 @@ body {
   color: var(--text-main);
 }
 
+.eplan-surprise-svg {
+  width: 18px;
+  height: 18px;
+}
+
 .act-link {
   font-size: 12px;
   font-weight: 600;
