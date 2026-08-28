@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemera Super-App – Interactive Client Prototype</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Phone Mockup Container -->
+    <div class="phone-frame">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="time" id="current-time">9:41</span>
+        <div class="notch-pill"></div>
+        <div class="status-icons">
+          <i data-lucide="signal" class="status-icon"></i>
+          <i data-lucide="wifi" class="status-icon"></i>
+          <i data-lucide="battery-full" class="status-icon"></i>
+        </div>
+      </div>
+
+      <!-- MAIN APP VIEW CONTAINER -->
+      <div class="app-body" id="appBody">
+
+        <!-- VIEW 1: HOME SCREEN (DEFAULT ACTIVE LANDING PAGE) -->
+        <div class="screen-view" id="view-home" style="display: block;">
+          <header class="app-header">
+            <div>
+              <h2 class="greeting-title">Good day, Emeka 👋</h2>
+              <div class="location-sub"><i data-lucide="map-pin" class="pin-icon"></i> FCT - Abuja, Nigeria</div>
+            </div>
+            <button class="e-plan-btn" id="homeEPlanBtn">
+              <div class="e-plan-icon-wrap"><i data-lucide="zap" class="e-plan-icon"></i></div>
+              <span class="e-plan-text">E-Plan</span>
+            </button>
+          </header>
+
+          <!-- Hemera Central Wallet Card -->
+          <div class="wallet-banner">
+            <div class="wallet-top">
+              <span class="wallet-label">HEMERA WALLET</span>
+              <button class="fund-badge" id="fundWalletBtn">+ Fund ₦10k</button>
+            </div>
+            <div class="wallet-balance" id="homeWalletBalance">₦65,000</div>
+            <div class="locked-note" id="homeLockedNote" style="display: none;">
+              <i data-lucide="lock" class="lock-sm"></i> <span id="homeLockedText">₦25,000 locked in E-Plan</span>
+            </div>
+          </div>
+
+          <!-- Service Carousel -->
+          <div class="service-cards-row">
+            <div class="service-card laundry-grad" id="cardGoLaundry">
+              <span class="service-tag">LAUNDRY EXPRESS</span>
+              <h3 class="service-title">Request a Laundry Pickup</h3>
+              <button class="service-cta blue-cta">Request Pickup →</button>
+            </div>
+            <div class="service-card echop-grad" id="cardGoEchop">
+              <span class="service-tag">E-CHOP FOOD</span>
+              <h3 class="service-title">Craving Party Jollof & Suya?</h3>
+              <button class="service-cta red-cta">Order Food →</button>
+            </div>
+          </div>
+
+          <!-- Active Plan / Empty State -->
+          <div class="section-title">ACTIVE SUBSCRIPTIONS</div>
+          <div class="empty-plan-card" id="homeEmptyPlan">
+            <div class="empty-icon-box"><i data-lucide="sparkles"></i></div>
+            <div class="empty-plan-text">
+              <h4>No active plan yet</h4>
+              <p>Subscribe to Laundry or E-Plan for automated convenience.</p>
+            </div>
+            <button class="add-plan-plus" id="addPlanPlusBtn">+</button>
+          </div>
+
+          <div class="active-plan-preview" id="homeActiveEPlan" style="display: none;">
+            <div class="active-plan-icon"><i data-lucide="zap"></i></div>
+            <div class="active-plan-info">
+              <h4>Active E-Plan (Surprise Meals)</h4>
+              <p>Locked Balance: <span id="homePlanRemaining">₦25,000</span> • Next: Lunch Window</p>
+            </div>
+            <i data-lucide="chevron-right" class="arrow-muted"></i>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="section-title" style="margin-top: 20px;">QUICK ACTIONS</div>
+          <div class="quick-grid">
+            <div class="quick-card" id="quickOrderFood">
+              <div class="quick-icon-wrap red-bg">
+                <svg class="cloche-svg" viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="7.5" r="2" fill="#E21B27" />
+                  <path d="M5 20C5 12.82 10.15 8.5 16 8.5C21.85 8.5 27 12.82 27 20H5Z" fill="#E21B27"/>
+                  <path d="M3 22C3 21.45 3.45 21 4 21H28C28.55 21 29 21.45 29 22C29 22.55 28.55 23 28 23H4C3.45 23 3 22.55 3 22Z" fill="#E21B27"/>
+                </svg>
+              </div>
+              <h4>Order Food</h4>
+              <p>Mama Titi & more</p>
+            </div>
+            <div class="quick-card" id="quickWashLaundry">
+              <div class="quick-icon-wrap blue-bg">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8">
+                  <rect x="3" y="2" width="18" height="20" rx="3"/>
+                  <line x1="3" y1="7" x2="21" y2="7"/>
+                  <circle cx="12" cy="14.5" r="4.5"/>
+                </svg>
+              </div>
+              <h4>Wash Laundry</h4>
+              <p>Doorstep pickup</p>
+            </div>
+          </div>
+          <div style="height: 100px;"></div>
+        </div>
+
+        <!-- VIEW 2: E-CHOP SCREEN -->
+        <div class="screen-view" id="view-echop" style="display: none;">
+          <header class="app-header">
+            <div class="location-group" id="locationSelectorBtn">
+              <span class="delivery-label">DELIVERING TO</span>
+              <div class="location-picker">
+                <span class="location-name" id="displayLocation">Abuja Municipal (AMAC)</span>
+                <i data-lucide="chevron-down" class="chevron-icon"></i>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <button class="e-plan-btn" id="echopEPlanBtn">
+                <div class="e-plan-icon-wrap"><i data-lucide="calendar" class="e-plan-icon"></i></div>
+                <span class="e-plan-text">E-Plan</span>
+              </button>
+              <button class="cart-btn" id="openCartBtn">
+                <i data-lucide="shopping-cart" class="cart-icon"></i>
+                <span class="badge" id="cartBadge">2</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="search-section">
+            <div class="search-bar">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" placeholder="Search meals, restaurants, bukas..." />
+            </div>
+          </div>
+
+          <div class="hero-banner">
+            <div class="hero-content">
+              <h1 class="hero-title">Feed Your<br /><span class="hero-highlight">Cravings.</span></h1>
+              <div class="hero-sub">
+                <span>Hot meals</span><span class="dot">•</span><span>Fast delivery</span>
+              </div>
+            </div>
+            <div class="hero-image-wrap">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Jollof Rice" class="hero-image" />
+            </div>
+          </div>
+
+          <section class="section">
+            <h2 class="section-title">CATEGORIES</h2>
+            <div class="categories-scroll" id="categoriesScroll">
+              <button class="category-chip active">All</button>
+              <button class="category-chip">Rice Dishes</button>
+              <button class="category-chip">Swallow</button>
+              <button class="category-chip">Soups</button>
+              <button class="category-chip">Proteins</button>
+              <button class="category-chip">Drinks</button>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">NEARBY PARTNERS</h2>
+            <div class="partners-scroll">
+              <div class="partner-card">
+                <div class="partner-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" alt="Mama Titi's" />
+                </div>
+                <div class="partner-info">
+                  <h3 class="partner-name">Mama Titi's</h3>
+                  <div class="partner-meta"><i data-lucide="star" class="star-icon"></i><span class="rating">4.8</span><span class="time">• 20 min</span></div>
+                </div>
+              </div>
+              <div class="partner-card">
+                <div class="partner-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" alt="Suya Spot" />
+                </div>
+                <div class="partner-info">
+                  <h3 class="partner-name">Suya Spot</h3>
+                  <div class="partner-meta"><i data-lucide="star" class="star-icon"></i><span class="rating">4.9</span><span class="time">• 15 min</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header-flex">
+              <div>
+                <h2 class="menu-heading">Today's Menu</h2>
+                <p class="menu-subtitle">Fresh, hot and ready to order</p>
+              </div>
+              <a href="#" class="see-all-link">See All <i data-lucide="arrow-right" class="arrow-icon"></i></a>
+            </div>
+
+            <!-- Party Jollof Card -->
+            <div class="menu-card">
+              <div class="menu-card-body">
+                <div class="menu-left">
+                  <span class="vendor-tag">MAMA TITI'S</span>
+                  <div class="popular-badge"><i data-lucide="flame" class="flame-icon"></i><span>POPULAR</span></div>
+                  <h3 class="dish-title">Party Jollof Rice</h3>
+                  <p class="dish-desc">Smoky firewood jollof with fried plantain and coleslaw</p>
+                  <div class="dish-meta">
+                    <span class="dish-price">₦4,000</span>
+                    <div class="rating-time"><i data-lucide="star" class="star-icon"></i><span class="rating-val">4.9</span><span class="dot-sep">•</span><span class="time-val">20 min</span></div>
+                  </div>
+                </div>
+                <div class="menu-right">
+                  <div class="dish-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Jollof" class="dish-img" />
+                    <button class="add-circle-btn" id="addCircleBtn"><i data-lucide="plus" class="plus-icon"></i></button>
+                  </div>
+                  <!-- Controls displayed BELOW the meal image -->
+                  <div class="dish-image-controls">
+                    <div class="quantity-stepper sm-stepper">
+                      <button class="step-btn" id="qtyMinusBtn">−</button>
+                      <span class="quantity-val" id="qtyVal">1</span>
+                      <button class="step-btn" id="qtyPlusBtn">+</button>
+                    </div>
+                    <button class="add-order-btn sm-add" id="addOrderBtn">
+                      <span>ADD</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div style="height: 140px;"></div>
+        </div>
+
+        <!-- VIEW 3: LAUNDRY SCREEN -->
+        <div class="screen-view" id="view-laundry" style="display: none;">
+          <header class="app-header">
+            <div>
+              <h2 class="greeting-title">Laundry & Dry Clean</h2>
+              <p class="menu-subtitle">Doorstep pickup & delivery</p>
+            </div>
+            <i data-lucide="bell" class="bell-icon"></i>
+          </header>
+
+          <div class="laundry-plan-banner" id="laundryPlanBanner">
+            <div class="laundry-badge" id="laundryBadgeStatus">NO ACTIVE PLAN</div>
+            <h3 id="laundryBannerTitle">Save up to 35% with Monthly Plan</h3>
+            <p id="laundryBannerDesc">4 scheduled pickups per month with free ironing and fabric softener.</p>
+            <button class="plan-sub-btn" id="laundrySubscribeBtn">Subscribe for ₦17,000/mo →</button>
+          </div>
+
+          <div class="two-btn-row">
+            <button class="my-plan-btn" id="laundryMyPlanBtn">
+              <i data-lucide="truck"></i> Request Pick-up
+            </button>
+            <button class="pay-order-btn" id="laundryPayPerOrderBtn">
+              <i data-lucide="file-text"></i> Pay Per Order
+            </button>
+          </div>
+
+          <div class="section-title" style="margin-top: 24px;">ACTIVE LAUNDRY ORDERS</div>
+          <div class="order-empty-box" id="laundryOrdersList">
+            <i data-lucide="box" class="empty-box-icon"></i>
+            <h4 id="laundryOrderHead">No active orders</h4>
+            <p id="laundryOrderSub">Tap "Pay Per Order" or "My Plan" to request a pickup</p>
+          </div>
+
+          <div class="section-title" style="margin-top: 20px;">PAST LAUNDRY HISTORY</div>
+          <div class="order-empty-box">
+            <p>No completed past orders</p>
+          </div>
+          <div style="height: 100px;"></div>
+        </div>
+
+        <!-- VIEW 4: ACCOUNT SCREEN -->
+        <div class="screen-view" id="view-account" style="display: none;">
+          <header class="app-header">
+            <h2 class="greeting-title">My Account</h2>
+          </header>
+          <div class="profile-card">
+            <div class="avatar-circle">E</div>
+            <div class="profile-info">
+              <h3>Emeka Okafor</h3>
+              <p>+234 812 345 6789</p>
+              <span class="loc-tag">Abuja Municipal (AMAC), FCT</span>
+            </div>
+          </div>
+
+          <div class="settings-list">
+            <div class="setting-item" id="accountWalletTile">
+              <i data-lucide="credit-card" class="setting-icon"></i>
+              <div class="setting-text"><h4>Hemera Wallet</h4><p>Available: <span id="accountWalletVal">₦65,000</span></p></div>
+              <i data-lucide="chevron-right" class="arrow-right"></i>
+            </div>
+            <div class="setting-item" id="accountLocationTile">
+              <i data-lucide="map-pin" class="setting-icon"></i>
+              <div class="setting-text"><h4>Delivery Locations</h4><p id="accountLocText">Abuja Municipal, AMAC</p></div>
+              <i data-lucide="chevron-right" class="arrow-right"></i>
+            </div>
+            <div class="setting-item" id="accountEPlanTile">
+              <i data-lucide="zap" class="setting-icon"></i>
+              <div class="setting-text"><h4>E-Plan Surprise Meal Rules</h4><p>Configure dietary exclusions</p></div>
+              <i data-lucide="chevron-right" class="arrow-right"></i>
+            </div>
+          </div>
+          <div style="height: 100px;"></div>
+        </div>
+
+      </div>
+
+      <!-- Floating View Order Bar (Only on E-Chop) -->
+      <div class="floating-order-bar" id="floatingOrderBar" style="display: none;">
+        <div class="order-left">
+          <div class="order-avatar-stack">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=100&q=80" alt="Item" />
+            <span class="order-count" id="barBadgeCount">2</span>
+          </div>
+          <span class="view-order-text">View Order</span>
+        </div>
+        <div class="order-right">
+          <span class="order-total" id="orderTotal">₦7,700</span>
+          <i data-lucide="chevron-right" class="order-chevron"></i>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAVIGATION BAR (Home as default active tab) -->
+      <nav class="bottom-nav" id="bottomNav">
+        <!-- 1. Home -->
+        <button class="nav-item active" id="navTab0">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 10.5L12 3l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9.5z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <!-- 2. E-Chop (Exact Food Cloche Dome) -->
+        <button class="nav-item" id="navTab1">
+          <div class="cloche-icon-wrap">
+            <svg class="cloche-svg" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="7.5" r="2" fill="#E21B27" />
+              <path d="M5 20C5 12.82 10.15 8.5 16 8.5C21.85 8.5 27 12.82 27 20H5Z" fill="#E21B27"/>
+              <path d="M3 22C3 21.45 3.45 21 4 21H28C28.55 21 29 21.45 29 22C29 22.55 28.55 23 28 23H4C3.45 23 3 22.55 3 22Z" fill="#E21B27"/>
+            </svg>
+          </div>
+          <span class="active-label">E-Chop</span>
+        </button>
+
+        <!-- 3. Laundry (Exact Washing Machine) -->
+        <button class="nav-item" id="navTab2">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="2" width="18" height="20" rx="3"/>
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <circle cx="7" cy="4.5" r="0.75" fill="currentColor"/>
+            <circle cx="10" cy="4.5" r="0.75" fill="currentColor"/>
+            <circle cx="12" cy="14.5" r="4.5"/>
+            <path d="M14.5 12.5a3 3 0 0 0-4 0"/>
+          </svg>
+          <span>Laundry</span>
+        </button>
+
+        <!-- 4. Account (Exact User in Circle) -->
+        <button class="nav-item" id="navTab3">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="10" r="3.2"/>
+            <path d="M6.2 18.5C7.5 16 9.5 15 12 15C14.5 15 16.5 16 17.8 18.5"/>
+          </svg>
+          <span>Account</span>
+        </button>
+      </nav>
+
+    </div>
+
+    <!-- MODAL 1: E-PLAN 3-STEP SETUP WIZARD -->
+    <div class="modal-overlay" id="ePlanWizardModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="wizardTitle">E-Plan: Step 1 of 3 (Budget)</h3>
+            <p class="modal-subtitle">Lock your meal budget for spontaneous delivery</p>
+          </div>
+          <button class="close-modal-btn" id="closeWizardModalBtn"><i data-lucide="x"></i></button>
+        </div>
+
+        <!-- Step 1: Budget & Windows -->
+        <div id="wizardStep1">
+          <label class="modal-label">HOW MUCH DO YOU WANT TO LOCK? (MIN ₦20,000)</label>
+          <input type="number" class="modal-input" id="lockAmountInput" value="25000" />
+
+          <label class="modal-label" style="margin-top: 14px;">DURATION</label>
+          <div class="duration-row">
+            <button class="duration-btn active" id="dur1w">1 Week (~4-6 meals)</button>
+            <button class="duration-btn" id="dur2w">2 Weeks (~8-12 meals)</button>
+          </div>
+
+          <label class="modal-label" style="margin-top: 14px;">SURPRISE DELIVERY WINDOWS</label>
+          <div class="toggle-row">
+            <span>Lunch (12:00 PM – 2:00 PM)</span>
+            <input type="checkbox" checked />
+          </div>
+          <div class="toggle-row">
+            <span>Dinner (5:00 PM – 8:00 PM)</span>
+            <input type="checkbox" checked />
+          </div>
+          <button class="subscribe-btn blue-btn" id="wizardToStep2Btn">Next: Dietary Exclusions →</button>
+        </div>
+
+        <!-- Step 2: Dietary Exclusions -->
+        <div id="wizardStep2" style="display: none;">
+          <label class="modal-label">PROTEINS TO EXCLUDE</label>
+          <div class="chips-wrap" id="proteinChips">
+            <span class="chip active">Pork</span>
+            <span class="chip">Beef</span>
+            <span class="chip">Chicken</span>
+            <span class="chip">Fish</span>
+            <span class="chip">Shellfish</span>
+            <span class="chip">Offal</span>
+          </div>
+
+          <label class="modal-label" style="margin-top: 14px;">ALLERGENS & RELIGIOUS</label>
+          <div class="chips-wrap" id="allergenChips">
+            <span class="chip active">Peanuts</span>
+            <span class="chip">Gluten</span>
+            <span class="chip">Dairy</span>
+            <span class="chip">Very Spicy</span>
+            <span class="chip">Halal Only</span>
+          </div>
+
+          <div class="wizard-nav-row">
+            <button class="back-btn" id="wizardBackToStep1Btn">← Back</button>
+            <button class="subscribe-btn blue-btn" id="wizardToStep3Btn">Next: Review & Lock →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Lock Wallet -->
+        <div id="wizardStep3" style="display: none;">
+          <div class="lock-notice-box">
+            <h4>🔒 Important Wallet Lock Notice</h4>
+            <p><span id="reviewLockVal">₦25,000</span> will be locked from your Hemera Wallet strictly for surprise meals.</p>
+          </div>
+          <div class="summary-box">
+            <div class="sum-line"><span>Locked Amount</span><b id="summaryAmount">₦25,000</b></div>
+            <div class="sum-line"><span>Duration</span><b id="summaryDur">1 Week (~4-6 meals)</b></div>
+            <div class="sum-line"><span>Excluded</span><b>Pork, Peanuts</b></div>
+          </div>
+          <button class="subscribe-btn red-btn" id="activateEPlanBtn">Lock ₦25,000 & Activate Plan</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODAL 2: CART / CHECKOUT -->
+    <div class="modal-overlay" id="cartModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Your Order Summary</h3>
+          <button class="close-modal-btn" id="closeCartModalBtn"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items-preview">
+          <div class="cart-line-item">
+            <span>Party Jollof Rice (Mama Titi)</span>
+            <b>₦4,000</b>
+          </div>
+          <div class="cart-line-item">
+            <span>Special Beef Suya Platter</span>
+            <b>₦3,700</b>
+          </div>
+          <div class="cart-line-item">
+            <span>Delivery Fee (Abuja AMAC)</span>
+            <b>₦700</b>
+          </div>
+          <div class="cart-line-item total-line">
+            <span>Total to Pay</span>
+            <b id="cartGrandTotal">₦8,400</b>
+          </div>
+        </div>
+        <button class="subscribe-btn red-btn" id="placeOrderBtn">Pay with Hemera Wallet (₦65,000 Avail)</button>
+      </div>
+    </div>
+
+    <!-- MODAL 3: LOCATION SELECTOR -->
+    <div class="modal-overlay" id="locationModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Select Location</h3>
+          <button class="close-modal-btn" id="closeLocationModalBtn"><i data-lucide="x"></i></button>
+        </div>
+        <label class="modal-label">STATE</label>
+        <select class="modal-select" id="stateSelect">
+          <option value="Abuja">FCT - Abuja</option>
+          <option value="Lagos">Lagos</option>
+          <option value="Kogi">Kogi (Lokoja)</option>
+          <option value="Rivers">Rivers (Port Harcourt)</option>
+        </select>
+        <label class="modal-label" style="margin-top: 12px;">LGA / DISTRICT</label>
+        <select class="modal-select" id="lgaSelect">
+          <option value="Abuja Municipal (AMAC)">Abuja Municipal (AMAC)</option>
+          <option value="Bwari">Bwari</option>
+          <option value="Maitama / Garki">Maitama / Garki</option>
+          <option value="Ikeja">Ikeja</option>
+        </select>
+        <button class="subscribe-btn" id="saveLocationBtn">Save Location</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
