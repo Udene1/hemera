@@ -1,8 +1,41 @@
-// State Variables
+// Nigerian States and LGAs Database
+const NIGERIA_LOCATIONS = {
+  Kogi: ['Lokoja', 'Okene', 'Ajaokuta', 'Ankpa', 'Kabba/Bunu', 'Idah', 'Dekina', 'Olamaboro'],
+  Abuja: ['Abuja Municipal (AMAC)', 'Bwari', 'Gwagwalada', 'Kuje', 'Abaji', 'Kwali', 'Maitama / Garki', 'Wuse / Jabi'],
+  Lagos: ['Ikeja', 'Lagos Island', 'Eti-Osa / Lekki', 'Surulere', 'Yaba / Mainland', 'Alimosho', 'Ikorodu', 'Agege'],
+  Rivers: ['Port Harcourt', 'Obio-Akpor', 'Eleme', 'Ikwerre', 'Oyigbo', 'Bonny'],
+  Oyo: ['Ibadan North', 'Ibadan South-West', 'Ibadan North-East', 'Oyo East', 'Ogbomosho North'],
+  Kaduna: ['Kaduna North', 'Kaduna South', 'Chikun', 'Zaria', 'Igabi'],
+  Kano: ['Kano Municipal', 'Nassarawa', 'Fagge', 'Gwale', 'Tarauni'],
+  Enugu: ['Enugu North', 'Enugu South', 'Enugu East', 'Nsukka'],
+  Delta: ['Warri South', 'Uvwie', 'Oshimili South (Asaba)', 'Sapele', 'Ughelli North'],
+  Edo: ['Oredo (Benin City)', 'Ikpoba Okha', 'Egor', 'Uhunmwonde']
+};
+
 let walletBalance = 65000;
 let cartCount = 2;
 let itemQuantity = 1;
 let currentTab = 0; // 0 = Home, 1 = E-Chop, 2 = E-Wash, 3 = Profile
+let selectedState = 'Kogi';
+let selectedLGA = 'Lokoja';
+let selectedDuration = 7;
+
+// Check if location was already collected today
+function isLocationCollectedToday() {
+  const savedDate = localStorage.getItem('hemera_location_date');
+  const today = new Date().toDateString();
+  return savedDate === today && localStorage.getItem('hemera_saved_location');
+}
+
+function loadSavedLocationIfAny() {
+  const savedLoc = localStorage.getItem('hemera_saved_location');
+  if (savedLoc) {
+    const disp = document.getElementById('displayLocation');
+    const accLoc = document.getElementById('accountLocText');
+    if (disp) disp.textContent = savedLoc;
+    if (accLoc) accLoc.textContent = savedLoc;
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize Icons
@@ -17,10 +50,14 @@ document.addEventListener('DOMContentLoaded', () => {
     timeEl.textContent = `${now.getHours()}:${now.getMinutes() < 10 ? '0' + now.getMinutes() : now.getMinutes()}`;
   }
 
-  // 3. Set Default Tab to Home (Tab 0)
+  // 3. Load saved location if exists
+  loadSavedLocationIfAny();
+  populateLGAs(selectedState);
+
+  // 4. Set Default Tab to Home (Tab 0)
   switchTab(0);
 
-  // 4. Attach Bottom Nav Tab Listeners
+  // 5. Attach Bottom Nav Tab Listeners
   const navTabs = [
     document.getElementById('navTab0'),
     document.getElementById('navTab1'),
@@ -32,7 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tab) {
       tab.addEventListener('click', (e) => {
         e.preventDefault();
-        switchTab(index);
+        if (index === 1) {
+          handleEnterEChop();
+        } else {
+          switchTab(index);
+        }
       });
     }
   });
@@ -51,21 +92,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // Big Hero Banner button: Order E-Chop
   const heroOrderBtn = document.getElementById('heroOrderEChopBtn');
   if (heroOrderBtn) {
-    heroOrderBtn.addEventListener('click', () => switchTab(1));
+    heroOrderBtn.addEventListener('click', handleEnterEChop);
   }
 
   const heroBanner = document.getElementById('homeHeroBanner');
   if (heroBanner) {
     heroBanner.addEventListener('click', (e) => {
       if (e.target.tagName !== 'BUTTON') {
-        switchTab(1);
+        handleEnterEChop();
       }
     });
   }
 
   // Promo Slider Cards (Clickable)
   const promoEChop = document.getElementById('promoEChopCard');
-  if (promoEChop) promoEChop.addEventListener('click', () => switchTab(1));
+  if (promoEChop) promoEChop.addEventListener('click', handleEnterEChop);
 
   const promoEWash = document.getElementById('promoEWashCard');
   if (promoEWash) promoEWash.addEventListener('click', () => switchTab(2));
@@ -78,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 8 Quick Service Tiles (All Clickable)
   const tileEChop = document.getElementById('tileEChop');
-  if (tileEChop) tileEChop.addEventListener('click', () => switchTab(1));
+  if (tileEChop) tileEChop.addEventListener('click', handleEnterEChop);
 
   const tileEWash = document.getElementById('tileEWash');
   if (tileEWash) tileEWash.addEventListener('click', () => switchTab(2));
@@ -99,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (tileSchedule) tileSchedule.addEventListener('click', () => switchTab(2));
 
   const tileOffers = document.getElementById('tileOffers');
-  if (tileOffers) tileOffers.addEventListener('click', () => switchTab(1));
+  if (tileOffers) tileOffers.addEventListener('click', handleEnterEChop);
 
   const seeAll = document.getElementById('seeAllServices');
   if (seeAll) seeAll.addEventListener('click', (e) => {
@@ -114,6 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===========================================
   // E-CHOP SCREEN (SCREEN 2) INTERACTION EVENTS
   // ===========================================
+
+  const echopEPlan = document.getElementById('echopEPlanBtn');
+  if (echopEPlan) echopEPlan.addEventListener('click', openEPlanFlow);
 
   const openCart = document.getElementById('openCartBtn');
   if (openCart) openCart.addEventListener('click', openCartModal);
@@ -183,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (accLoc) accLoc.addEventListener('click', openLocationModal);
 
   const accEPlan = document.getElementById('accountEPlanTile');
-  if (accEPlan) accEPlan.addEventListener('click', () => alert('🥗 Dietary Preferences: Pork & Peanuts excluded.'));
+  if (accEPlan) accEPlan.addEventListener('click', openEPlanFlow);
 
   const closeCart = document.getElementById('closeCartModalBtn');
   if (closeCart) closeCart.addEventListener('click', closeAllModals);
@@ -191,12 +235,91 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeLoc = document.getElementById('closeLocationModalBtn');
   if (closeLoc) closeLoc.addEventListener('click', closeAllModals);
 
+  const closeWiz = document.getElementById('closeWizardModalBtn');
+  if (closeWiz) closeWiz.addEventListener('click', closeAllModals);
+
   const saveLoc = document.getElementById('saveLocationBtn');
   if (saveLoc) saveLoc.addEventListener('click', saveLocation);
 
   const placeOrd = document.getElementById('placeOrderBtn');
   if (placeOrd) placeOrd.addEventListener('click', placeOrderDemo);
+
+  // State Dropdown & Quick State Chips
+  const stateSel = document.getElementById('stateSelect');
+  if (stateSel) {
+    stateSel.addEventListener('change', (e) => {
+      selectedState = e.target.value;
+      populateLGAs(selectedState);
+      syncStateChips(selectedState);
+    });
+  }
+
+  document.querySelectorAll('.state-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const state = chip.getAttribute('data-state');
+      if (state && NIGERIA_LOCATIONS[state]) {
+        selectedState = state;
+        if (stateSel) stateSel.value = state;
+        populateLGAs(state);
+        syncStateChips(state);
+      }
+    });
+  });
+
+  // E-Plan Wizard Step Navigation
+  const toStep2 = document.getElementById('wizardToStep2Btn');
+  if (toStep2) toStep2.addEventListener('click', () => goToWizardStep(2));
+
+  const backToStep1 = document.getElementById('wizardBackToStep1Btn');
+  if (backToStep1) backToStep1.addEventListener('click', () => goToWizardStep(1));
+
+  const toStep3 = document.getElementById('wizardToStep3Btn');
+  if (toStep3) toStep3.addEventListener('click', () => goToWizardStep(3));
+
+  const actEPlan = document.getElementById('activateEPlanBtn');
+  if (actEPlan) actEPlan.addEventListener('click', activateEPlan);
+
+  const dur1 = document.getElementById('dur1w');
+  if (dur1) dur1.addEventListener('click', () => selectDuration(7));
+
+  const dur2 = document.getElementById('dur2w');
+  if (dur2) dur2.addEventListener('click', () => selectDuration(14));
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => chip.classList.toggle('active'));
+  });
 });
+
+// One-time Location Gate Handler
+function handleEnterEChop() {
+  if (!isLocationCollectedToday()) {
+    openLocationModal();
+  } else {
+    switchTab(1);
+  }
+}
+
+// Populate LGAs dynamically
+function populateLGAs(stateKey) {
+  const lgaSel = document.getElementById('lgaSelect');
+  if (!lgaSel) return;
+
+  const lgas = NIGERIA_LOCATIONS[stateKey] || NIGERIA_LOCATIONS['Kogi'];
+  lgaSel.innerHTML = '';
+
+  lgas.forEach(lga => {
+    const opt = document.createElement('option');
+    opt.value = `${lga}, ${stateKey}`;
+    opt.textContent = lga;
+    lgaSel.appendChild(opt);
+  });
+}
+
+function syncStateChips(activeState) {
+  document.querySelectorAll('.state-chip').forEach(c => {
+    c.classList.toggle('active', c.getAttribute('data-state') === activeState);
+  });
+}
 
 // Function to Switch Tabs
 function switchTab(index) {
@@ -287,6 +410,7 @@ function openCartModal() {
 function openLocationModal() {
   const modal = document.getElementById('locationModal');
   if (modal) modal.style.display = 'flex';
+  if (window.lucide) window.lucide.createIcons();
 }
 
 function closeAllModals() {
@@ -294,12 +418,20 @@ function closeAllModals() {
 }
 
 function saveLocation() {
-  const lga = document.getElementById('lgaSelect').value;
+  const lgaVal = document.getElementById('lgaSelect').value || 'Lokoja, Kogi';
   const disp = document.getElementById('displayLocation');
   const accLoc = document.getElementById('accountLocText');
-  if (disp) disp.textContent = lga;
-  if (accLoc) accLoc.textContent = lga;
+  if (disp) disp.textContent = lgaVal;
+  if (accLoc) accLoc.textContent = lgaVal;
+
+  // Persist for the day in localStorage
+  localStorage.setItem('hemera_saved_location', lgaVal);
+  localStorage.setItem('hemera_location_date', new Date().toDateString());
+
   closeAllModals();
+
+  // Proceed into E-Chop menu immediately
+  switchTab(1);
 }
 
 function placeOrderDemo() {
@@ -356,4 +488,51 @@ function initPromoSlider() {
       });
     });
   });
+}
+
+// E-Plan Wizard Flow
+function openEPlanFlow() {
+  goToWizardStep(1);
+  const modal = document.getElementById('ePlanWizardModal');
+  if (modal) modal.style.display = 'flex';
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function goToWizardStep(step) {
+  document.getElementById('wizardStep1').style.display = step === 1 ? 'block' : 'none';
+  document.getElementById('wizardStep2').style.display = step === 2 ? 'block' : 'none';
+  document.getElementById('wizardStep3').style.display = step === 3 ? 'block' : 'none';
+
+  const titles = {
+    1: 'E-Plan: Step 1 of 3 (Budget & Windows)',
+    2: 'E-Plan: Step 2 of 3 (Dietary Rules)',
+    3: 'E-Plan: Step 3 of 3 (Review & Lock Wallet)'
+  };
+  const titleEl = document.getElementById('wizardTitle');
+  if (titleEl) titleEl.textContent = titles[step];
+
+  if (step === 3) {
+    const val = parseInt(document.getElementById('lockAmountInput').value) || 25000;
+    document.getElementById('reviewLockVal').textContent = `₦${val.toLocaleString()}`;
+    document.getElementById('summaryAmount').textContent = `₦${val.toLocaleString()}`;
+    document.getElementById('summaryDur').textContent = `${selectedDuration === 7 ? '1 Week' : '2 Weeks'} (~${selectedDuration === 7 ? '4-6' : '8-12'} meals)`;
+  }
+}
+
+function selectDuration(days) {
+  selectedDuration = days;
+  document.getElementById('dur1w').classList.toggle('active', days === 7);
+  document.getElementById('dur2w').classList.toggle('active', days === 14);
+}
+
+function activateEPlan() {
+  const amount = parseInt(document.getElementById('lockAmountInput').value) || 25000;
+  if (walletBalance < amount) {
+    alert('Insufficient wallet balance! Please fund your wallet first.');
+    return;
+  }
+
+  walletBalance -= amount;
+  closeAllModals();
+  alert(`🎉 Success! ₦${amount.toLocaleString()} locked for E-Plan surprise meal deliveries.`);
 }

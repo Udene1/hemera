@@ -248,9 +248,9 @@
             </div>
 
             <div class="header-actions">
-              <button class="notif-circle-btn" id="echopNotifBtn">
-                <i data-lucide="bell" class="bell-svg"></i>
-                <span class="blue-badge-num">1</span>
+              <button class="e-plan-btn" id="echopEPlanBtn">
+                <div class="e-plan-icon-wrap"><i data-lucide="zap" class="e-plan-icon"></i></div>
+                <span class="e-plan-text">E-Plan</span>
               </button>
               <button class="cart-btn" id="openCartBtn">
                 <i data-lucide="shopping-cart" class="cart-icon"></i>
@@ -599,7 +599,130 @@
 
     </div>
 
-    <!-- MODAL: CART / CHECKOUT -->
+    <!-- MODAL 1: NIGERIAN LOCATION GATE (STATE & LGA SELECTOR) -->
+    <div class="modal-overlay" id="locationModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Where should we deliver?</h3>
+            <p class="modal-sub-text">Select your State & Local Government in Nigeria</p>
+          </div>
+          <button class="close-modal-btn" id="closeLocationModalBtn"><i data-lucide="x"></i></button>
+        </div>
+
+        <!-- Quick State Chips -->
+        <label class="modal-label">POPULAR STATES</label>
+        <div class="state-chips-row" id="quickStateChips">
+          <button class="state-chip active" data-state="Kogi">Kogi</button>
+          <button class="state-chip" data-state="Abuja">FCT - Abuja</button>
+          <button class="state-chip" data-state="Lagos">Lagos</button>
+          <button class="state-chip" data-state="Rivers">Rivers</button>
+          <button class="state-chip" data-state="Oyo">Oyo</button>
+        </div>
+
+        <label class="modal-label" style="margin-top: 14px;">SELECT STATE</label>
+        <select class="modal-select" id="stateSelect">
+          <option value="Kogi">Kogi State</option>
+          <option value="Abuja">Federal Capital Territory (Abuja)</option>
+          <option value="Lagos">Lagos State</option>
+          <option value="Rivers">Rivers State</option>
+          <option value="Oyo">Oyo State</option>
+          <option value="Kaduna">Kaduna State</option>
+          <option value="Kano">Kano State</option>
+          <option value="Enugu">Enugu State</option>
+          <option value="Delta">Delta State</option>
+          <option value="Edo">Edo State</option>
+        </select>
+
+        <label class="modal-label" style="margin-top: 12px;">LOCAL GOVERNMENT AREA (LGA)</label>
+        <select class="modal-select" id="lgaSelect">
+          <!-- Dynamically populated -->
+        </select>
+
+        <button class="subscribe-btn red-btn" id="saveLocationBtn">
+          <span>Confirm Delivery Location & See Menus →</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL 2: E-PLAN 3-STEP SETUP WIZARD -->
+    <div class="modal-overlay" id="ePlanWizardModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="wizardTitle">E-Plan: Step 1 of 3 (Budget)</h3>
+            <p class="modal-sub-text">Lock meal budget for spontaneous surprise delivery</p>
+          </div>
+          <button class="close-modal-btn" id="closeWizardModalBtn"><i data-lucide="x"></i></button>
+        </div>
+
+        <!-- Step 1: Budget & Windows -->
+        <div id="wizardStep1">
+          <label class="modal-label">HOW MUCH DO YOU WANT TO LOCK? (MIN ₦20,000)</label>
+          <input type="number" class="modal-input" id="lockAmountInput" value="25000" />
+
+          <label class="modal-label" style="margin-top: 14px;">DURATION</label>
+          <div class="duration-row">
+            <button class="duration-btn active" id="dur1w">1 Week (~4-6 meals)</button>
+            <button class="duration-btn" id="dur2w">2 Weeks (~8-12 meals)</button>
+          </div>
+
+          <label class="modal-label" style="margin-top: 14px;">SURPRISE DELIVERY WINDOWS</label>
+          <div class="toggle-row">
+            <span>Lunch (12:00 PM – 2:00 PM)</span>
+            <input type="checkbox" checked />
+          </div>
+          <div class="toggle-row">
+            <span>Dinner (5:00 PM – 8:00 PM)</span>
+            <input type="checkbox" checked />
+          </div>
+          <button class="subscribe-btn" id="wizardToStep2Btn">Next: Dietary Exclusions →</button>
+        </div>
+
+        <!-- Step 2: Dietary Exclusions -->
+        <div id="wizardStep2" style="display: none;">
+          <label class="modal-label">PROTEINS TO EXCLUDE</label>
+          <div class="chips-wrap">
+            <span class="chip active">Pork</span>
+            <span class="chip">Beef</span>
+            <span class="chip">Chicken</span>
+            <span class="chip">Fish</span>
+            <span class="chip">Shellfish</span>
+          </div>
+
+          <label class="modal-label" style="margin-top: 14px;">ALLERGENS & RELIGIOUS</label>
+          <div class="chips-wrap">
+            <span class="chip active">Peanuts</span>
+            <span class="chip">Gluten</span>
+            <span class="chip">Dairy</span>
+            <span class="chip">Very Spicy</span>
+            <span class="chip">Halal Only</span>
+          </div>
+
+          <div class="wizard-nav-row">
+            <button class="back-btn" id="wizardBackToStep1Btn">← Back</button>
+            <button class="subscribe-btn" id="wizardToStep3Btn">Next: Review & Lock →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Lock Wallet -->
+        <div id="wizardStep3" style="display: none;">
+          <div class="lock-notice-box">
+            <h4>🔒 Important Wallet Lock Notice</h4>
+            <p><span id="reviewLockVal">₦25,000</span> will be locked from your Hemera Wallet strictly for surprise meals.</p>
+          </div>
+          <div class="summary-box">
+            <div class="sum-line"><span>Locked Amount</span><b id="summaryAmount">₦25,000</b></div>
+            <div class="sum-line"><span>Duration</span><b id="summaryDur">1 Week (~4-6 meals)</b></div>
+            <div class="sum-line"><span>Excluded</span><b>Pork, Peanuts</b></div>
+          </div>
+          <button class="subscribe-btn red-btn" id="activateEPlanBtn">Lock ₦25,000 & Activate Plan</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODAL 3: CART / CHECKOUT -->
     <div class="modal-overlay" id="cartModal">
       <div class="modal-card">
         <div class="modal-header">
@@ -625,31 +748,6 @@
           </div>
         </div>
         <button class="subscribe-btn red-btn" id="placeOrderBtn">Pay with Hemera Wallet (₦65,000 Avail)</button>
-      </div>
-    </div>
-
-    <!-- MODAL: LOCATION SELECTOR -->
-    <div class="modal-overlay" id="locationModal">
-      <div class="modal-card">
-        <div class="modal-header">
-          <h3 class="modal-title">Select Location</h3>
-          <button class="close-modal-btn" id="closeLocationModalBtn"><i data-lucide="x"></i></button>
-        </div>
-        <label class="modal-label">STATE</label>
-        <select class="modal-select" id="stateSelect">
-          <option value="Kogi">Kogi (Lokoja)</option>
-          <option value="Abuja">FCT - Abuja</option>
-          <option value="Lagos">Lagos</option>
-          <option value="Rivers">Rivers (Port Harcourt)</option>
-        </select>
-        <label class="modal-label" style="margin-top: 12px;">LGA / DISTRICT</label>
-        <select class="modal-select" id="lgaSelect">
-          <option value="Lokoja, Kogi">Lokoja, Kogi</option>
-          <option value="Abuja Municipal (AMAC)">Abuja Municipal (AMAC)</option>
-          <option value="Bwari">Bwari</option>
-          <option value="Ikeja">Ikeja</option>
-        </select>
-        <button class="subscribe-btn" id="saveLocationBtn">Save Location</button>
       </div>
     </div>
 
