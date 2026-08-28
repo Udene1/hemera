@@ -111,36 +111,71 @@ class LaundryLandingScreen extends ConsumerWidget {
 
             const SizedBox(height: 28),
 
-            // 3. Active Orders Section
-            Text(
-              'ACTIVE ORDERS',
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
-                color: AppColors.charcoal,
+            // 3. Active Orders Section Card (Title & items inside card)
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.cardWhite,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.borderLight),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+                    child: Text(
+                      'ACTIVE ORDERS',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.8,
+                        color: AppColors.charcoal,
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1, color: AppColors.borderLight),
+                  if (laundryState.orders.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Column(
+                        children: laundryState.orders.map((order) => _buildOrderCard(context, order)).toList(),
+                      ),
+                    )
+                  else
+                    _buildEmptySectionContent('No active orders', 'Schedule a pickup above to get your clothes cleaned'),
+                ],
               ),
             ),
-            const SizedBox(height: 10),
-            if (laundryState.orders.isNotEmpty)
-              ...laundryState.orders.map((order) => _buildOrderCard(context, order))
-            else
-              _buildEmptySectionCard('No active orders', 'Schedule a pickup above to get your clothes cleaned'),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
 
-            // 4. Order History Section
-            Text(
-              'ORDER HISTORY',
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
-                color: AppColors.charcoal,
+            // 4. Order History Section Card (Title & history inside card)
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.cardWhite,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.borderLight),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+                    child: Text(
+                      'ORDER HISTORY',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.8,
+                        color: AppColors.charcoal,
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1, color: AppColors.borderLight),
+                  _buildEmptySectionContent('No past orders', 'Your completed laundry orders will appear here'),
+                ],
               ),
             ),
-            const SizedBox(height: 10),
-            _buildEmptySectionCard('No past orders', 'Your completed laundry orders will appear here'),
 
             const SizedBox(height: 30),
           ],
@@ -320,37 +355,33 @@ class LaundryLandingScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildEmptySectionCard(String title, String subtitle) {
-    return Container(
-      width: double.infinity,
+  Widget _buildEmptySectionContent(String title, String subtitle) {
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-      decoration: BoxDecoration(
-        color: AppColors.cardWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderLight),
-      ),
-      child: Column(
-        children: [
-          Icon(Icons.inventory_2_outlined, size: 32, color: AppColors.textMuted.withOpacity(0.5)),
-          const SizedBox(height: 8),
-          Text(
-            title,
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w700,
-              color: AppColors.charcoal,
+      child: Center(
+        child: Column(
+          children: [
+            Icon(Icons.inventory_2_outlined, size: 32, color: AppColors.textMuted.withOpacity(0.5)),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w700,
+                color: AppColors.charcoal,
+              ),
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 11.5,
-              color: AppColors.textMuted,
+            const SizedBox(height: 2),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11.5,
+                color: AppColors.textMuted,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

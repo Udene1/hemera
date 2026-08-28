@@ -8,7 +8,7 @@
   --text-main: #1A1A1A;
   --text-muted: #6B7280;
   --bg-page: #0f172a;
-  --bg-app: #FAF7F2;
+  --bg-app: #F6F5F2;
   --border-light: #E5E7EB;
   --card-white: #FFFFFF;
 }
@@ -1171,13 +1171,26 @@ body {
   cursor: pointer;
 }
 
-.order-empty-box {
+.unified-card {
   background: #ffffff;
   border: 1px solid var(--border-light);
-  border-radius: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card-header-bar {
+  padding: 14px 16px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.order-empty-box {
+  background: #ffffff;
   padding: 24px 16px;
   text-align: center;
-  margin-bottom: 12px;
 }
 
 .empty-box-icon {

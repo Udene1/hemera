@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Strict Specification Palette
-  static const Color milk = Color(0xFFFAF7F2); // #FAF7F2
-  static const Color milkLight = Color(0xFFF8F5F0);
+  // Strict Specification Palette (Off-white background matching design image)
+  static const Color milk = Color(0xFFF6F5F2); // Soft warm off-white cream #F6F5F2
+  static const Color milkLight = Color(0xFFFAF8F5);
   
   static const Color red = Color(0xFFE63946); // Primary actions #E63946
   static const Color redDark = Color(0xFFC92A37);
